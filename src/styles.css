@@ -1,0 +1,301 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Fonts come from @fontsource packages.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Outpost design tokens (Design system page of the design PDF). Colours are oklch; hex in comments. */
+@theme {
+  --breakpoint-2xl: 90rem; /* 1440 design canvas */
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display--font-variation-settings: "opsz" 32; /* Inter Display */
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-h1: 92px;
+  --text-h1--line-height: 88px;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h1-lg: 76px;
+  --text-h1-lg--line-height: 74px;
+  --text-h1-lg--letter-spacing: -0.035em;
+  --text-h1-md: 68px;
+  --text-h1-md--line-height: 66px;
+  --text-h1-md--letter-spacing: -0.035em;
+  --text-h1-sm: 48px;
+  --text-h1-sm--line-height: 48px;
+  --text-h1-sm--letter-spacing: -0.035em;
+  --text-h2: 62px;
+  --text-h2--line-height: 62px;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h2-md: 50px;
+  --text-h2-md--line-height: 52px;
+  --text-h2-md--letter-spacing: -0.035em;
+  --text-h2-sm: 36px;
+  --text-h2-sm--line-height: 38px;
+  --text-h2-sm--letter-spacing: -0.035em;
+  --text-h3: 24px;
+  --text-h3--line-height: 28px;
+  --text-h3--letter-spacing: -0.02em;
+  --text-body: 18px;
+  --text-body--line-height: 28px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--letter-spacing: 0.08em;
+
+  --spacing-section: 140px;
+  --spacing-gutter: 100px;
+  --container-content: 1240px;
+
+  /* Hard edges throughout: no border-radius anywhere. */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-deep: var(--ink-deep);
+  --color-line: var(--line);
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
+  --color-pink: var(--pink);
+  --color-orange: var(--orange);
+  --color-orange-hover: var(--orange-hover);
+  --color-orange-deep: var(--orange-deep);
+  --color-peach: var(--peach);
+  --color-blush: var(--blush);
+  --color-brown: var(--brown);
+  --color-mint: var(--mint);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+}
+
+:root {
+  --radius: 0px;
+  --ink: oklch(0.2443 0.0087 317.71); /* #221F23 */
+  --ink-2: oklch(0.2780 0.0100 312.09); /* #2A272C */
+  --ink-deep: oklch(0.2170 0.0065 314.68); /* #1B191C */
+  --line: oklch(0.3513 0.0131 310.95); /* #3D3940 */
+  --cream: oklch(0.9714 0.0240 96.57); /* #FAF6E4 */
+  --cream-2: oklch(0.9442 0.0295 96.41); /* #F2EDD7 */
+  --pink: oklch(0.7121 0.2070 354.83); /* #FF5EA9 */
+  --orange: oklch(0.7038 0.1946 40.92); /* #FF6B2C */
+  --orange-hover: oklch(0.6616 0.1987 39.38); /* #F25A1B */
+  --orange-deep: oklch(0.5318 0.1605 39.78); /* #B5410E */
+  --peach: oklch(0.7932 0.1381 54.98); /* #FFA25F */
+  --blush: oklch(0.8542 0.0793 28.41); /* #FFBCB2 */
+  --brown: oklch(0.3567 0.0710 40.06); /* #5B2E1E */
+  --mint: oklch(0.8386 0.1285 155.58); /* #7FE3A6 */
+
+  --background: var(--ink);
+  --foreground: var(--cream);
+  --card: var(--ink-2);
+  --card-foreground: var(--cream);
+  --popover: var(--ink-2);
+  --popover-foreground: var(--cream);
+  --primary: var(--orange);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ink-2);
+  --secondary-foreground: var(--cream);
+  --muted: var(--ink-2);
+  --muted-foreground: color-mix(in oklab, var(--cream) 70%, var(--ink));
+  --accent: var(--line);
+  --accent-foreground: var(--cream);
+  --destructive: var(--orange);
+  --destructive-foreground: var(--ink);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--pink);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    border-radius: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 28px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-pink);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pink);
+    outline-offset: 2px;
+  }
+}
+
+/* Page gutters: 100px at the design width, content 1240px. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--spacing-gutter));
+  padding-inline: 20px;
+  @media (min-width: 48rem) {
+    padding-inline: 40px;
+  }
+  @media (min-width: 80rem) {
+    padding-inline: var(--spacing-gutter);
+  }
+}
+
+/* Stepped "pixel" corners that replace rounding: 6px notch. */
+@utility clip-step {
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 6px,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    6px calc(100% - 6px),
+    0 calc(100% - 6px),
+    0 6px,
+    6px 6px
+  );
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* Section entry: fade and rise 16px, 500ms. Toggled by useInView. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Track fill for How it works. */
+.track-fill {
+  transform: scale(0);
+  transform-origin: left top;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.is-in > .track-fill,
+.track-fill.is-in {
+  transform: none;
+}
+
+/* Data packets stepping along the dotted connector lines, one step every 120ms. */
+@keyframes packet-ltr {
+  from {
+    left: 0%;
+  }
+  to {
+    left: 100%;
+  }
+}
+@keyframes packet-rtl {
+  from {
+    left: 100%;
+  }
+  to {
+    left: 0%;
+  }
+}
+.packet-ltr {
+  animation: packet-ltr 1.92s steps(16) infinite;
+}
+.packet-rtl {
+  animation: packet-rtl 1.92s steps(16) infinite;
+}
+
+@keyframes sq-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+.sq-pulse {
+  animation: sq-pulse 600ms steps(2, jump-none) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .track-fill {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .packet-ltr,
+  .packet-rtl,
+  .sq-pulse {
+    animation: none;
+  }
+  .packet-ltr,
+  .packet-rtl {
+    display: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
