@@ -1,0 +1,38 @@
+# Outpost
+
+> Outpost: your GTM function, in one outpost.
+
+Outpost gives Claude the context, memory, and specialist capabilities to help your company understand its market, sharpen its positioning, and build repeatable distribution.
+
+## Two Surfaces, One Company Context
+
+- **Outpost Dashboard:** Where your company knowledge lives — company context (ICP, positioning, brand voice), marketing memory (decisions), LinkedIn library, X library, and workflows.
+- **Claude Desktop (over remote MCP):** Where the marketing work gets done — ask in plain language, call Outpost tools, read your context, write back decisions, and draft in your voice.
+
+## Nine Marketing Capabilities
+
+### Layer A — Understand
+- **Market Intelligence & Customer Psychology:** Markets, pain points, purchase triggers and openings.
+- **Positioning & Differentiation:** A distinct market position and a defensible edge.
+- **AI Product & Technical Literacy:** Enough depth to explain what your product actually does.
+
+### Layer B — Communicate
+- **Technical Storytelling & Copywriting:** Complex products turned into clear, compelling language.
+- **Go-to-Market Strategy:** Launch plans, channel choices and distribution systems.
+- **Community & Ecosystem:** Communities, partnerships and distribution networks.
+
+### Layer C — Grow & Measure
+- **Growth Marketing & Experimentation:** Experiments that improve acquisition and conversion.
+- **B2B Sales & Revenue:** Marketing activity connected to pipeline and revenue.
+- **Marketing Analytics & BI:** Adoption, acquisition, retention and business outcomes.
+
+## How It Works
+
+1. **Add your company context:** Fill in the one-liner, ICP, positioning and brand voice once.
+2. **Connect Claude Desktop:** Add Outpost as a remote MCP connector. One URL, one sign-in.
+3. **Ask Claude for marketing work:** Use plain language. Claude pulls your context before it answers.
+4. **Memory compounds:** Decisions and approved content are saved back, so the next answer starts ahead.
+
+## Early Access
+
+- Join the waitlist at `/#waitlist`.
