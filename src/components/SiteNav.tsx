@@ -6,6 +6,7 @@ const LINKS = [
   { href: "#what", label: "What is Outpost" },
   { href: "#capabilities", label: "Capabilities" },
   { href: "#how", label: "How it works" },
+  { href: "#founder", label: "Founder" },
 ];
 
 // Scrolls to the hero email field and focuses it; falls back to the closing form.

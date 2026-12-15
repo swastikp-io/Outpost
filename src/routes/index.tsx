@@ -4,6 +4,7 @@ import { EdgeScatter } from "@/components/EdgeScatter";
 import { SiteNav } from "@/components/SiteNav";
 import { Capabilities } from "@/sections/Capabilities";
 import { Footer } from "@/sections/Footer";
+import { FounderLetter } from "@/sections/FounderLetter";
 import { Hero } from "@/sections/Hero";
 import { HowItWorks } from "@/sections/HowItWorks";
 import { JoinWaitlist } from "@/sections/JoinWaitlist";
@@ -54,6 +55,7 @@ function Index() {
         <WhatIsOutpost />
         <Capabilities />
         <HowItWorks />
+        <FounderLetter />
         <JoinWaitlist />
       </main>
       <Footer />

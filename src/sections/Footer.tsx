@@ -1,6 +1,6 @@
 import { Logo } from "@/components/PixelMark";
 
-// Contact, Privacy, Terms and the social links are placeholders until the real pages exist.
+// The X link is a placeholder until the real page exists.
 const COLUMNS = [
   {
     heading: "Product",
@@ -12,17 +12,9 @@ const COLUMNS = [
     ],
   },
   {
-    heading: "Company",
-    links: [
-      { label: "Contact", href: "#" },
-      { label: "Privacy", href: "#" },
-      { label: "Terms", href: "#" },
-    ],
-  },
-  {
     heading: "Social",
     links: [
-      { label: "LinkedIn", href: "#" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/outpostgtm" },
       { label: "X", href: "#" },
     ],
   },
@@ -39,7 +31,7 @@ export function Footer() {
               One intelligent outpost for your entire GTM function. Built for Claude Desktop.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-10">
             {COLUMNS.map((column) => (
               <nav key={column.heading} aria-label={column.heading}>
                 <p className="label-mono text-orange">{column.heading}</p>
