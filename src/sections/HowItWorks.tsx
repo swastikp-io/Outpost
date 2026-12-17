@@ -15,22 +15,22 @@ import { cn } from "@/lib/utils";
 const STEPS: { title: string; body: string; screen: ReactNode }[] = [
   {
     title: "Add your company context",
-    body: "Fill in the one-liner, ICP, positioning and brand voice once.",
+    body: "Fill in the one-liner, ICP, positioning and brand voice once",
     screen: <ContextFormScreen />,
   },
   {
     title: "Connect Claude Desktop",
-    body: "Add Outpost as a remote MCP connector. One URL, one sign-in.",
+    body: "Add Outpost as a remote MCP connector, one URL and one sign-in",
     screen: <ConnectorScreen />,
   },
   {
     title: "Ask Claude for marketing work",
-    body: "Use plain language. Claude pulls your context before it answers.",
+    body: "Use plain language while Claude pulls your context before it answers",
     screen: <ChatScreen />,
   },
   {
     title: "Memory compounds",
-    body: "Decisions and approved content are saved back, so the next answer starts ahead.",
+    body: "Decisions and approved content are saved back so the next answer starts ahead",
     screen: <MemoryScreen />,
   },
 ];
@@ -72,7 +72,7 @@ function Step({ index, title, body, screen }: { index: number; title: string; bo
           <h3 className="font-display text-[28px] leading-[32px] font-medium tracking-[-0.025em]">
             {title}
           </h3>
-          <p className="mt-4 text-[17px] leading-[25px] text-cream/70">{body}</p>
+          <p className="mt-4 text-[17px] leading-[24px] text-cream/70">{body}</p>
         </div>
         <div
           aria-hidden="true"
@@ -92,7 +92,7 @@ export function HowItWorks() {
         <SectionHeader
           title={
             <span id="how-title">
-              Four steps from setup to <span className="text-pink">compounding memory.</span>
+              Four steps from setup to <span className="text-pink">compounding memory</span>
             </span>
           }
           body="Fifteen minutes of setup. After that, every conversation gets sharper than the last."

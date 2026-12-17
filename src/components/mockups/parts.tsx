@@ -9,7 +9,7 @@ export function MockLabel({ children, className }: { children: ReactNode; classN
   return (
     <p
       className={cn(
-        "font-mono text-[10px] leading-[14px] tracking-[0.08em] text-cream/65 uppercase",
+        "font-mono text-[11px] leading-[16px] tracking-[0.02em] text-cream/65",
         className,
       )}
     >
@@ -34,9 +34,9 @@ export function MockField({
       <MockLabel>{label}</MockLabel>
       <div
         className={cn(
-          "mt-1.5 border px-3 py-2.5 text-[14px] leading-[19px] text-cream",
+          "mt-1.5 border px-3 py-2.5 text-[14px] leading-[20px] text-cream",
           highlight ? "border-pink" : "border-line",
-          mono && "font-mono text-[12.5px]",
+          mono && "font-mono text-[12px]",
         )}
       >
         {children}

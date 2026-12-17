@@ -33,21 +33,21 @@ const LAYERS: { label: string; name: string; items: Capability[] }[] = [
       {
         num: "01",
         title: "Market Intelligence & Customer Psychology",
-        body: "Markets, pain points, purchase triggers and openings.",
+        body: "Markets, pain points, purchase triggers and openings",
         icon: "search",
         uses: ["ICP", "Competitors", "Insights"],
       },
       {
         num: "02",
         title: "Positioning & Differentiation",
-        body: "A distinct market position and a defensible edge.",
+        body: "A distinct market position and a defensible edge",
         icon: "target",
         uses: ["Company context", "Competitors", "Decisions"],
       },
       {
         num: "08",
         title: "AI Product & Technical Literacy",
-        body: "Enough depth to explain what your product actually does.",
+        body: "Enough depth to explain what your product actually does",
         icon: "chip",
         uses: ["Company context", "Insights"],
       },
@@ -60,21 +60,21 @@ const LAYERS: { label: string; name: string; items: Capability[] }[] = [
       {
         num: "03",
         title: "Technical Storytelling & Copywriting",
-        body: "Complex products turned into clear, compelling language.",
+        body: "Complex products turned into clear, compelling language",
         icon: "quote",
         uses: ["Company context", "Brand voice", "Approved content"],
       },
       {
         num: "04",
         title: "Go-to-Market Strategy",
-        body: "Launch plans, channel choices and distribution systems.",
+        body: "Launch plans, channel choices and distribution systems",
         icon: "launch",
         uses: ["Company context", "ICP", "Decisions"],
       },
       {
         num: "07",
         title: "Community & Ecosystem",
-        body: "Communities, partnerships and distribution networks.",
+        body: "Communities, partnerships and distribution networks",
         icon: "network",
         uses: ["ICP", "Brand voice"],
       },
@@ -87,21 +87,21 @@ const LAYERS: { label: string; name: string; items: Capability[] }[] = [
       {
         num: "05",
         title: "Growth Marketing & Experimentation",
-        body: "Experiments that improve acquisition and conversion.",
+        body: "Experiments that improve acquisition and conversion",
         icon: "growth",
         uses: ["Decisions", "Insights"],
       },
       {
         num: "06",
         title: "B2B Sales & Revenue",
-        body: "Marketing activity connected to pipeline and revenue.",
+        body: "Marketing activity connected to pipeline and revenue",
         icon: "funnel",
         uses: ["Company context", "ICP"],
       },
       {
         num: "09",
         title: "Marketing Analytics & BI",
-        body: "Adoption, acquisition, retention and business outcomes.",
+        body: "Adoption, acquisition, retention and business outcomes",
         icon: "chart",
         uses: ["Decisions", "Insights"],
       },
@@ -119,7 +119,7 @@ export function Capabilities() {
           tone="light"
           title={
             <span id="capabilities-title" className="block max-w-[640px]">
-              Nine disciplines. One coordinated marketing brain.
+              Nine disciplines, one shared marketing memory
             </span>
           }
           body="Each discipline is a specialist. All nine read from the same company context and write back to the same memory, so research shapes positioning, and positioning shapes every post."
@@ -133,8 +133,8 @@ export function Capabilities() {
               className="grid border-t border-ink lg:grid-cols-[190px_minmax(0,1fr)]"
             >
               <div className="py-6 md:border-b md:border-ink lg:border-b-0 lg:pr-6">
-                <p className="label-mono text-[11px] text-ink/70">{layer.label}</p>
-                <h3 className="mt-3 text-[22px] leading-[28px] tracking-[-0.01em]">{layer.name}</h3>
+                <p className="label-mono text-[12px] text-ink/70">{layer.label}</p>
+                <h3 className="mt-3 text-[22px] leading-[28px]">{layer.name}</h3>
               </div>
               <ul className="grid md:grid-cols-3">
                 {layer.items.map((item) => (
@@ -151,10 +151,10 @@ export function Capabilities() {
                       name={item.icon}
                       className="absolute top-6 right-1 size-9 md:right-5 md:size-[44px]"
                     />
-                    <h4 className="mt-5 max-w-[250px] pr-12 text-[21px] leading-[25px] tracking-[-0.01em] md:mt-9 md:pr-0">
+                    <h4 className="mt-5 max-w-[250px] pr-12 text-[20px] leading-[24px] md:mt-9 md:pr-0">
                       {item.title}
                     </h4>
-                    <p className="mt-2.5 max-w-[250px] text-[15.5px] leading-[21px] text-ink/75">
+                    <p className="mt-3 max-w-[250px] text-[16px] leading-[24px] text-ink/75">
                       {item.body}
                     </p>
                   </li>

@@ -24,7 +24,7 @@ function goToHeroField() {
 export function SiteNav() {
   return (
     <header className="relative z-10">
-      <div className="wrap flex h-[76px] items-center md:h-[92px]">
+      <div className="wrap flex h-20 items-center md:h-24">
         <a href="#top" aria-label="Outpost, back to top" className="shrink-0">
           <Logo size={34} className="md:hidden" />
           <Logo size={40} className="hidden md:inline-flex" />
@@ -43,7 +43,7 @@ export function SiteNav() {
         <PixelButton
           variant="cream"
           onClick={goToHeroField}
-          className="ml-auto h-11 gap-3 px-4 text-[15px] md:h-[54px] md:gap-4 md:px-6 md:text-[18px]"
+          className="ml-auto h-11 gap-3 px-4 text-[16px] md:h-14 md:gap-4 md:px-6 md:text-[18px]"
         >
           Join the waitlist
         </PixelButton>

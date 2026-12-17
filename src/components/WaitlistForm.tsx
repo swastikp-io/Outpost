@@ -1,8 +1,29 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { PixelButton } from "./PixelButton";
-import { EMAIL_ERROR, isValidEmail, submitWaitlist } from "@/lib/waitlist";
+import { captureFirstTouchAttribution, getFirstTouchAttribution } from "@/lib/attribution";
+import {
+  EMAIL_ERROR,
+  isValidEmail,
+  submitWaitlist,
+  submitWaitlistAttribution,
+  toCtaLocation,
+} from "@/lib/waitlist";
 import { cn } from "@/lib/utils";
+
+const OFFER = {
+  line: "Founding members get invited first and get a guided company-context setup.",
+  firstInviteDate: "", // leave empty until decided; if empty, render nothing about timing
+};
+
+const HEARD_FROM_OPTIONS = [
+  "LinkedIn",
+  "X",
+  "Friend or colleague",
+  "Claude/Anthropic community",
+  "Search",
+  "Other",
+] as const;
 
 type Props = {
   /** Which form this is: stacked in the hero, one inline box in the closing band. */
@@ -16,12 +37,22 @@ type Status = "idle" | "loading" | "success";
 export function WaitlistForm({ source, cta = "Join the waitlist", note }: Props) {
   const inline = source === "footer";
   const [email, setEmail] = useState("");
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
+  const [heardFromSending, setHeardFromSending] = useState(false);
+  const [heardFromDone, setHeardFromDone] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const inputId = `waitlist-email-${source}`;
   const errorId = `waitlist-error-${source}`;
+
+  const inviteDate = OFFER.firstInviteDate.trim();
+  const offerCopy = inviteDate ? `${OFFER.line} First invites: ${inviteDate}.` : OFFER.line;
+
+  useEffect(() => {
+    captureFirstTouchAttribution();
+  }, []);
 
   useEffect(() => {
     if (status === "success") successRef.current?.focus({ preventScroll: true });
@@ -37,14 +68,37 @@ export function WaitlistForm({ source, cta = "Join the waitlist", note }: Props)
     }
     setError(null);
     setStatus("loading");
+    const attribution = getFirstTouchAttribution();
+    const cta_location = toCtaLocation(source);
     try {
       // A duplicate address resolves the same way: never reveal it was already on the list.
-      await submitWaitlist(email, source);
+      await submitWaitlist(email, source, attribution);
+      setSubmittedEmail(email.trim().toLowerCase());
       setStatus("success");
-      window.__lovableEvents?.track?.("project.waitlist_submit", { source });
+      window.__lovableEvents?.track?.("project.waitlist_submit", {
+        source,
+        cta_location,
+        ...attribution,
+      });
     } catch {
       setStatus("idle");
       setError("That didn’t go through. Please try again.");
+    }
+  }
+
+  async function handleHeardFromSelect(option: string) {
+    if (heardFromSending || heardFromDone) return;
+    setHeardFromSending(true);
+    try {
+      await submitWaitlistAttribution(submittedEmail || email, option, source);
+      window.__lovableEvents?.track?.("project.waitlist_attribution", {
+        source,
+        cta_location: toCtaLocation(source),
+        how_did_you_hear: option,
+      });
+    } finally {
+      setHeardFromSending(false);
+      setHeardFromDone(true);
     }
   }
 
@@ -65,16 +119,48 @@ export function WaitlistForm({ source, cta = "Join the waitlist", note }: Props)
           role="status"
           className={cn(
             "clip-step flex flex-col justify-center bg-cream px-6 py-5 text-ink outline-hidden",
-            inline ? "min-h-[152px] sm:min-h-[96px] sm:items-center sm:text-center" : "min-h-[144px]",
+            inline
+              ? "min-h-[152px] sm:min-h-[96px] sm:items-center sm:text-center"
+              : "min-h-[144px]",
           )}
         >
           <p className="label-mono flex items-center gap-2.5 text-ink/75">
             <span aria-hidden="true" className="size-2 bg-pink" />
             You’re on the list
           </p>
-          <p className="mt-2 font-display text-[22px] leading-[26px] font-medium tracking-[-0.02em]">
-            Thanks. We’ll email you when your invite is ready.
+          <p className="mt-2 font-display text-[22px] leading-[28px] font-medium">
+            Thanks — we’ll email you when your invite is ready
           </p>
+
+          {heardFromDone ? (
+            <p className="mt-4 font-mono text-[12px] leading-[16px] tracking-[0.02em] text-ink/75">
+              Thanks
+            </p>
+          ) : (
+            <div
+              className={cn(
+                "mt-4 border-t border-ink/15 pt-4",
+                inline && "w-full sm:flex sm:flex-col sm:items-center",
+              )}
+            >
+              <p className="font-mono text-[12px] leading-[18px] tracking-[0.04em] text-ink/75">
+                How did you hear about us?
+              </p>
+              <div className={cn("mt-2.5 flex flex-wrap gap-2", inline && "sm:justify-center")}>
+                {HEARD_FROM_OPTIONS.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    disabled={heardFromSending}
+                    onClick={() => handleHeardFromSelect(option)}
+                    className="cursor-pointer border border-ink/25 bg-cream-2/70 px-2.5 py-1.5 font-mono text-[11px] leading-[15px] tracking-[0.04em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-cream disabled:opacity-60"
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       ) : (
         <form noValidate onSubmit={handleSubmit}>
@@ -135,12 +221,12 @@ export function WaitlistForm({ source, cta = "Join the waitlist", note }: Props)
         </form>
       )}
 
-      <div className={cn("mt-4 min-h-[18px]", inline && "sm:text-center")}>
+      <div className={cn("mt-4 min-h-4", inline && "sm:text-center")}>
         <p
           id={errorId}
           aria-live="polite"
           className={cn(
-            "font-mono text-[12px] leading-[18px] tracking-[0.06em] text-orange",
+            "font-mono text-[12px] leading-[16px] tracking-[0.02em] text-orange",
             !error && "sr-only",
           )}
         >
@@ -151,10 +237,11 @@ export function WaitlistForm({ source, cta = "Join the waitlist", note }: Props)
             </>
           ) : null}
         </p>
-        {!error && note ? (
-          <p className="font-mono text-[12px] leading-[18px] tracking-[0.06em] text-cream/75">
-            {note}
-          </p>
+        {!error ? (
+          <div className="space-y-1 font-mono text-[12px] leading-[16px] tracking-[0.02em] text-cream/75">
+            <p>{offerCopy}</p>
+            {note ? <p>{note}</p> : null}
+          </div>
         ) : null}
       </div>
     </div>

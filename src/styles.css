@@ -48,7 +48,7 @@
   --text-body--line-height: 28px;
   --text-label: 12px;
   --text-label--line-height: 16px;
-  --text-label--letter-spacing: 0.08em;
+  --text-label--letter-spacing: 0.02em;
 
   --spacing-section: 140px;
   --spacing-gutter: 100px;
@@ -209,7 +209,6 @@
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
   letter-spacing: var(--text-label--letter-spacing);
-  text-transform: uppercase;
   font-weight: 400;
 }
 
@@ -239,30 +238,6 @@
   transform: none;
 }
 
-/* Data packets stepping along the dotted connector lines, one step every 120ms. */
-@keyframes packet-ltr {
-  from {
-    left: 0%;
-  }
-  to {
-    left: 100%;
-  }
-}
-@keyframes packet-rtl {
-  from {
-    left: 100%;
-  }
-  to {
-    left: 0%;
-  }
-}
-.packet-ltr {
-  animation: packet-ltr 1.92s steps(16) infinite;
-}
-.packet-rtl {
-  animation: packet-rtl 1.92s steps(16) infinite;
-}
-
 @keyframes sq-pulse {
   0%,
   100% {
@@ -286,14 +261,8 @@
     transform: none;
     transition: none;
   }
-  .packet-ltr,
-  .packet-rtl,
   .sq-pulse {
     animation: none;
-  }
-  .packet-ltr,
-  .packet-rtl {
-    display: none;
   }
   * {
     transition-duration: 0.01ms !important;

@@ -21,15 +21,15 @@ const CLAUDE_ROWS = [
 
 const PROBLEMS = [
   {
-    title: "Context lives in ten tabs.",
+    title: "Context lives in ten tabs",
     body: "Positioning in one doc, ICP in another, the real reasoning in a Slack thread nobody can find.",
   },
   {
-    title: "Every chat starts from zero.",
+    title: "Every chat starts from zero",
     body: "You re-explain the company on Monday, again on Wednesday, and the answers drift.",
   },
   {
-    title: "Output sounds like nobody.",
+    title: "Output sounds like nobody",
     body: "Generic copy, no memory of what was approved, no link between research and posts.",
   },
 ];
@@ -66,7 +66,7 @@ function Surface({
       <h3 className="mt-6 font-display text-[28px] leading-[32px] font-medium tracking-[-0.02em] sm:text-[32px] sm:leading-[36px]">
         {title}
       </h3>
-      <p className={cn("mt-2 text-[17px] leading-[26px]", dark ? "text-cream/70" : "text-ink/75")}>
+      <p className={cn("mt-2 text-[17px] leading-[24px]", dark ? "text-cream/70" : "text-ink/75")}>
         {line}
       </p>
       <ul className="mt-6">
@@ -74,14 +74,14 @@ function Surface({
           <li
             key={name}
             className={cn(
-              "flex items-baseline justify-between gap-4 border-t py-3 text-[17px] leading-[22px]",
+              "flex items-baseline justify-between gap-4 border-t py-3 text-[17px] leading-[24px]",
               dark ? "border-line" : "border-ink/20",
             )}
           >
             <span className="min-w-0">{name}</span>
             <span
               className={cn(
-                "shrink-0 font-mono text-[12px] tracking-[0.04em]",
+                "shrink-0 font-mono text-[12px] tracking-[0.02em]",
                 dark ? "text-cream/65" : "text-ink/70",
               )}
             >
@@ -99,8 +99,8 @@ function PacketLine({ direction }: { direction: "ltr" | "rtl" }) {
     <div className="relative h-0 border-t-[3px] border-dotted border-pink">
       <span
         className={cn(
-          "absolute -top-[5.5px] -ml-1 size-2 bg-cream",
-          direction === "ltr" ? "packet-ltr" : "packet-rtl",
+          "absolute -top-[5px] size-2 bg-cream",
+          direction === "ltr" ? "right-0" : "left-0",
         )}
       />
     </div>
@@ -110,24 +110,24 @@ function PacketLine({ direction }: { direction: "ltr" | "rtl" }) {
 function Connector() {
   return (
     <div aria-hidden="true" className="flex flex-col items-stretch justify-center">
-      {/* Desktop: two dotted packet lines in opposite directions around the MCP block. */}
+      {/* Desktop: two dotted signal lines in opposite directions around the MCP block. */}
       <div className="hidden lg:block">
-        <p className="mb-3 text-center font-mono text-[11px] tracking-[0.04em] text-cream/65">
+        <p className="mb-3 text-center font-mono text-[12px] tracking-[0.02em] text-cream/65">
           context →
         </p>
         <PacketLine direction="ltr" />
-        <div className="relative mx-7 my-8 flex h-[62px] items-center justify-center font-mono text-[16px] tracking-[0.12em] text-ink">
+        <div className="relative mx-7 my-8 flex h-16 items-center justify-center font-mono text-[16px] tracking-[0.08em] text-ink">
           <span className="clip-step absolute inset-0 bg-pink" />
           <span className="relative">MCP</span>
         </div>
         <PacketLine direction="rtl" />
-        <p className="mt-3 text-center font-mono text-[11px] tracking-[0.04em] text-cream/65">
+        <p className="mt-3 text-center font-mono text-[12px] tracking-[0.02em] text-cream/65">
           ← memory
         </p>
       </div>
       {/* Stacked: the same connection, drawn vertically. */}
       <div className="flex items-center justify-center gap-4 lg:hidden">
-        <span className="font-mono text-[11px] tracking-[0.04em] text-cream/65">context ↓</span>
+        <span className="font-mono text-[12px] tracking-[0.02em] text-cream/65">context ↓</span>
         <div className="flex flex-col items-center">
           <span className="h-6 border-l-[3px] border-dotted border-pink" />
           <div className="relative flex h-12 w-[110px] items-center justify-center font-mono text-[15px] tracking-[0.12em] text-ink">
@@ -149,7 +149,7 @@ export function WhatIsOutpost() {
         <SectionHeader
           title={
             <span id="what-title">
-              Two surfaces. <span className="text-pink">One company context.</span>
+              Two surfaces, <span className="text-pink">one company context</span>
             </span>
           }
           body="A dashboard where your company knowledge lives, and Claude Desktop where the work happens, connected over remote MCP."
@@ -159,7 +159,7 @@ export function WhatIsOutpost() {
           <Surface
             tag="Surface A"
             title="Outpost Dashboard"
-            line="Where your company is written down once."
+            line="Where your company is written down once"
             rows={DASHBOARD_ROWS}
             tone="dark"
           />
@@ -167,7 +167,7 @@ export function WhatIsOutpost() {
           <Surface
             tag="Surface B"
             title="Claude Desktop"
-            line="Where the marketing work gets done."
+            line="Where the marketing work gets done"
             rows={CLAUDE_ROWS}
             tone="light"
           />
@@ -186,7 +186,7 @@ export function WhatIsOutpost() {
             <Reveal as="li" key={problem.title} delay={i * 60} className="border-t border-cream/80 pt-6">
               <p className="label-mono text-orange">The problem · 0{i + 1}</p>
               <h3 className="mt-4 font-display text-h3 font-medium">{problem.title}</h3>
-              <p className="mt-3 text-[17px] leading-[26px] text-cream/70">{problem.body}</p>
+              <p className="mt-3 text-[17px] leading-[24px] text-cream/70">{problem.body}</p>
             </Reveal>
           ))}
         </ul>

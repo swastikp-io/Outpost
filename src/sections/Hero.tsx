@@ -22,7 +22,7 @@ export function Hero() {
               id="hero-title"
               className="max-w-[820px] font-display text-h1-sm font-medium md:text-h1-md xl:text-h1-lg 2xl:text-h1"
             >
-              Your entire GTM function. <span className="text-pink">One intelligent outpost.</span>
+              Your entire GTM function, <span className="text-pink">in one shared outpost</span>
             </h1>
             <a
               href="#what"
@@ -34,13 +34,13 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={120} className="max-w-[560px] xl:pt-2">
-            <p className="text-[19px] leading-[30px] text-cream/80">
+            <p className="text-[18px] leading-[28px] text-cream/80">
               Outpost gives Claude the context, memory, and specialist capabilities to help your
               company understand its market, sharpen its positioning, and build repeatable
               distribution.
             </p>
             <div className="mt-7">
-              <WaitlistForm source="hero" note="Early access invites go out in batches." />
+              <WaitlistForm source="hero" note="No spam, unsubscribe anytime" />
             </div>
             <a
               href="#what"

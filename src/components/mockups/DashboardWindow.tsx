@@ -21,16 +21,16 @@ const DECISIONS = [
 export function DashboardWindow({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-col overflow-hidden border border-line bg-ink-deep text-cream", className)}>
-      <div className="border-b border-line px-4 py-2.5 font-mono text-[12px] leading-[16px] text-cream/70">
+      <div className="border-b border-line px-4 py-2 font-mono text-[12px] leading-[16px] text-cream/70">
         app.outpost — Lumen Labs
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-[132px_minmax(0,1fr)] sm:grid-cols-[164px_minmax(0,1fr)]">
-        <div className="border-r border-line p-3.5">
+        <div className="border-r border-line p-4">
           <div className="flex items-center gap-2.5 px-1 py-2 text-[17px]">
             <PixelMark size={18} />
             Outpost
           </div>
-          <ul className="mt-2 space-y-0.5 text-[13.5px] leading-[18px]">
+          <ul className="mt-2 space-y-0.5 text-[14px] leading-[20px]">
             {NAV.map((item, i) => (
               <li
                 key={item}
@@ -43,17 +43,17 @@ export function DashboardWindow({ className }: { className?: string }) {
         </div>
         <div className="min-w-0 p-4">
           <MockLabel>Company intelligence</MockLabel>
-          <p className="mt-1 text-[21px] leading-[26px] tracking-[-0.01em]">Lumen Labs</p>
+          <p className="mt-1 text-[20px] leading-[28px]">Lumen Labs</p>
           <div className="mt-3 grid gap-2.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             {CARDS.map((card) => (
               <div key={card.label} className="border border-line p-3">
                 <MockLabel className={card.accent ? "text-orange" : undefined}>{card.label}</MockLabel>
-                <p className="mt-2 text-[14.5px] leading-[19px]">{card.body}</p>
+                <p className="mt-2 text-[14px] leading-[20px]">{card.body}</p>
               </div>
             ))}
           </div>
           <MockLabel className="mt-5">Recent decisions</MockLabel>
-          <ul className="mt-2 text-[13.5px] leading-[18px]">
+          <ul className="mt-2 text-[14px] leading-[20px]">
             {DECISIONS.map((d) => (
               <li key={d.date} className="flex gap-3 border-t border-line py-2">
                 <span className="w-12 shrink-0 font-mono text-[11px] text-cream/65">{d.date}</span>

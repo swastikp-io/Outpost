@@ -15,8 +15,8 @@ type Props = {
 };
 
 const SIZES = {
-  sm: "h-11 gap-3 px-4 text-[15px]",
-  md: "h-[54px] gap-4 px-6 text-[18px]",
+  sm: "h-11 gap-3 px-4 text-[16px]",
+  md: "h-14 gap-4 px-6 text-[18px]",
   lg: "h-16 gap-5 px-8 text-[19px]",
 } as const;
 
