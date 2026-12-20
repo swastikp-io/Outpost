@@ -1,6 +1,7 @@
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
+import { Magnetic } from "./motion/Magnetic";
 import { PixelButton } from "./PixelButton";
 import { useReducedMotionPref } from "@/hooks/useInView";
 import { captureFirstTouchAttribution, getFirstTouchAttribution } from "@/lib/attribution";
@@ -236,9 +237,11 @@ export function WaitlistForm({ source, cta = "Join the waitlist", note }: Props)
                       onBlur={handleBlur}
                       className="h-14 min-w-0 flex-1 bg-transparent px-5 text-[20px] text-ink outline-hidden placeholder:text-ink/65 sm:h-[72px]"
                     />
-                    <PixelButton type="submit" size="lg" loading={loading} className="sm:h-[72px]">
-                      {loading ? "Adding you…" : cta}
-                    </PixelButton>
+                    <Magnetic max={8}>
+                      <PixelButton type="submit" size="lg" loading={loading} className="w-full sm:h-[72px] sm:w-auto">
+                        {loading ? "Adding you…" : cta}
+                      </PixelButton>
+                    </Magnetic>
                   </div>
                 </div>
               ) : (
