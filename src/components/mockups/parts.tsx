@@ -54,19 +54,41 @@ export function MockChip({ children }: { children: ReactNode }) {
   );
 }
 
-export function ToolRow({ name, done = true }: { name: string; done?: boolean }) {
+export function ToolRow({
+  name,
+  done = true,
+  active = false,
+}: {
+  name: string;
+  done?: boolean;
+  active?: boolean;
+}) {
   return (
     <div
       className={cn(
-        "flex items-center gap-2.5 border border-ink/25 bg-white/70 px-3 py-2 font-mono text-[12px] leading-[16px] text-ink transition-opacity duration-200",
-        !done && "opacity-45",
+        "flex items-center gap-2.5 border bg-white/70 px-3 py-2 font-mono text-[12px] leading-[16px] text-ink transition-[opacity,border-color] duration-200",
+        active ? "border-orange opacity-100" : done ? "border-ink/25 opacity-100" : "border-ink/20 opacity-40",
       )}
     >
-      <span aria-hidden="true" className="size-[7px] shrink-0 bg-orange" />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "size-[7px] shrink-0 transition-colors duration-200",
+          done ? "bg-orange" : active ? "bg-pink" : "bg-orange/60",
+        )}
+      />
       <span className="min-w-0 flex-1 truncate">{name}</span>
-      <span aria-hidden="true" className={cn("shrink-0 text-ink", !done && "invisible")}>
-        ✓
-      </span>
+      {active && !done ? (
+        <span
+          aria-hidden="true"
+          className="tool-spinner size-3 shrink-0 border-[1.5px] border-ink/25 border-t-ink"
+          style={{ borderRadius: "9999px" }}
+        />
+      ) : (
+        <span aria-hidden="true" className={cn("shrink-0 text-ink", !done && "invisible")}>
+          ✓
+        </span>
+      )}
     </div>
   );
 }
