@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 
 import { DitherField, type DitherBlob } from "@/components/DitherField";
-import { Reveal } from "@/components/motion/Reveal";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { ClaudeWindow } from "@/components/mockups/ClaudeWindow";
 import { DashboardWindow } from "@/components/mockups/DashboardWindow";
@@ -85,7 +84,10 @@ export function Hero() {
                 ))}
               </span>
             </h1>
-            <Reveal immediate delay={320} className="mt-8 hidden w-fit xl:mt-auto xl:block">
+            <div
+              className="hero-rise mt-8 hidden w-fit xl:mt-auto xl:block"
+              style={{ "--hero-delay": "300ms" } as CSSProperties}
+            >
               <a
                 href="#what"
                 className="label-mono group inline-flex items-center gap-3 text-cream/75 transition-colors hover:text-cream"
@@ -98,21 +100,21 @@ export function Hero() {
                   ↓
                 </span>
               </a>
-            </Reveal>
+            </div>
           </div>
 
           <div className="max-w-[560px] xl:pt-2">
-            <Reveal immediate delay={180}>
+            <div className="hero-rise" style={{ "--hero-delay": "160ms" } as CSSProperties}>
               <p className="text-[18px] leading-[28px] text-cream/80">
                 Outpost gives Claude the context, memory, and specialist capabilities to help your
                 company understand its market, sharpen its positioning, and build repeatable
                 distribution.
               </p>
-            </Reveal>
-            <Reveal immediate delay={260} className="mt-7">
+            </div>
+            <div className="hero-rise mt-7" style={{ "--hero-delay": "240ms" } as CSSProperties}>
               <WaitlistForm source="hero" note="No spam, unsubscribe anytime" />
-            </Reveal>
-            <Reveal immediate delay={340} className="mt-5 xl:hidden">
+            </div>
+            <div className="hero-rise mt-5 xl:hidden" style={{ "--hero-delay": "300ms" } as CSSProperties}>
               <a
                 href="#what"
                 className="label-mono inline-flex items-center gap-3 text-cream/75 transition-colors hover:text-cream"
@@ -120,11 +122,11 @@ export function Hero() {
                 Explore how it works
                 <span aria-hidden="true">↓</span>
               </a>
-            </Reveal>
+            </div>
           </div>
         </div>
 
-        <Reveal immediate delay={360} className="mt-10 xl:mt-8">
+        <div className="hero-rise mt-10 xl:mt-8" style={{ "--hero-delay": "340ms" } as CSSProperties}>
           <div
             role="region"
             aria-label="Product preview with fictional data: the Outpost dashboard for Lumen Labs next to a Claude Desktop conversation that calls Outpost tools and answers with the company’s own positioning."
@@ -146,7 +148,7 @@ export function Hero() {
               One company context · Shared over remote MCP
             </p>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -181,11 +181,11 @@ export function DashboardWindow({ className }: { className?: string }) {
                         type="button"
                         onClick={() => setActive(card.id)}
                         initial={reduced ? false : { opacity: 0, y: 8 }}
-                        animate={inView ? { opacity: 1, y: 0 } : undefined}
+                        animate={inView ? { opacity: 1, y: 0 } : reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                         transition={{ duration: 0.36, delay: reduced ? 0 : i * 0.055, ease: EASE }}
                         className="cursor-pointer border border-line p-3 text-left transition-colors duration-150 hover:border-cream/40 hover:bg-ink-2"
                       >
-                        <MockLabel className={card.accent ? "text-orange" : undefined}>
+                        <MockLabel className={card.accent ? "text-orange" : ""}>
                           {card.label}
                         </MockLabel>
                         <p className="mt-2 text-[14px] leading-[20px]">{card.body}</p>
@@ -198,7 +198,7 @@ export function DashboardWindow({ className }: { className?: string }) {
                       <m.li
                         key={d.date}
                         initial={reduced ? false : { opacity: 0, x: -6 }}
-                        animate={inView ? { opacity: 1, x: 0 } : undefined}
+                        animate={inView ? { opacity: 1, x: 0 } : reduced ? { opacity: 1, x: 0 } : { opacity: 0, x: -6 }}
                         transition={{
                           duration: 0.32,
                           delay: reduced ? 0 : 0.18 + i * 0.06,

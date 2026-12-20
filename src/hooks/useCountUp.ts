@@ -37,3 +37,4 @@ export function useCountUp(target: number, active: boolean, duration = 650): num
 
   return active ? value : 0;
 }
+

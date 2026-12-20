@@ -138,7 +138,7 @@ function SvgArrowLine({
           strokeWidth={highlighted ? 3 : 2.5}
           strokeDasharray="3 5"
           initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
-          animate={active ? { pathLength: 1 } : undefined}
+          animate={active || reduced ? { pathLength: 1 } : { pathLength: 0 }}
           transition={{ duration: reduced ? 0 : 0.75, delay: isLtr ? 0.1 : 0.25, ease: EASE }}
           className="transition-colors duration-200"
         />
@@ -149,7 +149,7 @@ function SvgArrowLine({
           strokeWidth={2}
           strokeLinecap="square"
           initial={reduced ? { opacity: 1 } : { opacity: 0 }}
-          animate={active ? { opacity: 1 } : undefined}
+          animate={active || reduced ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 0.25, delay: reduced ? 0 : isLtr ? 0.72 : 0.88 }}
         />
       </svg>
@@ -234,7 +234,7 @@ function Connector({
               strokeWidth="2.5"
               strokeDasharray="3 4"
               initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
-              animate={active ? { pathLength: 1 } : undefined}
+              animate={active || reduced ? { pathLength: 1 } : { pathLength: 0 }}
               transition={{ duration: reduced ? 0 : 0.5, ease: EASE }}
             />
           </svg>
@@ -249,7 +249,7 @@ function Connector({
               strokeWidth="2.5"
               strokeDasharray="3 4"
               initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
-              animate={active ? { pathLength: 1 } : undefined}
+              animate={active || reduced ? { pathLength: 1 } : { pathLength: 0 }}
               transition={{ duration: reduced ? 0 : 0.5, delay: 0.15, ease: EASE }}
             />
           </svg>
@@ -276,7 +276,7 @@ function ProblemCard({
     <m.li
       ref={ref}
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
-      animate={inView ? { opacity: 1, y: 0 } : undefined}
+      animate={inView ? { opacity: 1, y: 0 } : reduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
       transition={{ duration: reduced ? 0.25 : 0.5, delay: reduced ? 0 : index * 0.08, ease: EASE }}
       className="h-full"
     >
@@ -290,7 +290,7 @@ function ProblemCard({
             <m.span
               className="inline-block tabular-nums"
               initial={reduced ? false : { opacity: 0, rotateX: -75 }}
-              animate={inView ? { opacity: 1, rotateX: 0 } : undefined}
+              animate={inView || reduced ? { opacity: 1, rotateX: 0 } : { opacity: 0, rotateX: -75 }}
               transition={{
                 duration: 0.45,
                 delay: reduced ? 0 : 0.12 + index * 0.09,

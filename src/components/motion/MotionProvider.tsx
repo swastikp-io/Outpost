@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { prefersReducedMotion, useReducedMotionPref } from "@/hooks/useInView";
+import { isHoverCapable, prefersReducedMotion, useReducedMotionPref } from "@/hooks/useInView";
 
 type ScrollToOptions = { offset?: number; immediate?: boolean };
 
@@ -74,7 +74,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setReady(true);
-    if (typeof window === "undefined" || reducedMotion) {
+    // Disable Lenis under reduced motion or on touch devices (native momentum scroll is faster & 0ms TBT).
+    if (typeof window === "undefined" || reducedMotion || !isHoverCapable()) {
       lenisRef.current?.destroy();
       lenisRef.current = null;
       return;
@@ -84,7 +85,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
       autoRaf: false,
     });
     lenisRef.current = lenis;
@@ -138,3 +138,4 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     </LazyMotion>
   );
 }
+

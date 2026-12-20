@@ -49,7 +49,7 @@ function tokenizeParagraph(segments: Segment[]): WordToken[] {
     for (const part of parts) {
       const trimmed = part.trimEnd();
       const space = part.slice(trimmed.length);
-      tokens.push({ word: trimmed, space, kind: seg.kind });
+      tokens.push(seg.kind ? { word: trimmed, space, kind: seg.kind } : { word: trimmed, space });
     }
   }
   return tokens;

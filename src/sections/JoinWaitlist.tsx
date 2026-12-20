@@ -40,7 +40,7 @@ function TrustTick({ inView, delay, reduced }: { inView: boolean; delay: number;
       <m.path
         d="M3 8.5 L6.5 12 L13 4.5"
         initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
-        animate={inView ? { pathLength: 1 } : undefined}
+        animate={inView || reduced ? { pathLength: 1 } : { pathLength: 0 }}
         transition={{ duration: reduced ? 0 : 0.42, delay: reduced ? 0 : delay, ease: EASE }}
       />
     </svg>
@@ -93,7 +93,7 @@ export function JoinWaitlist() {
               <m.li
                 key={line}
                 initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
-                animate={trustInView ? { opacity: 1, y: 0 } : undefined}
+                animate={trustInView || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                 transition={{
                   duration: reduced ? 0.2 : 0.42,
                   delay: reduced ? 0 : 0.14 + i * 0.1,

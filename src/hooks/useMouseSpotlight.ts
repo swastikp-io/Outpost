@@ -44,14 +44,14 @@ export function useMouseSpotlight<T extends HTMLElement>({
         w: rect.width,
         h: rect.height,
       };
-      el.dataset.spotActive = "true";
+      el.dataset["spotActive"] = "true";
       if (!rafRef.current) {
         rafRef.current = window.requestAnimationFrame(flush);
       }
     };
 
     const handleLeave = () => {
-      el.dataset.spotActive = "false";
+      el.dataset["spotActive"] = "false";
       if (enableTilt) {
         el.style.setProperty("--nx", "0");
         el.style.setProperty("--ny", "0");
@@ -69,3 +69,4 @@ export function useMouseSpotlight<T extends HTMLElement>({
 
   return ref;
 }
+

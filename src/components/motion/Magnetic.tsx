@@ -56,3 +56,4 @@ export function Magnetic({ children, max = 8, className }: Props) {
     </div>
   );
 }
+

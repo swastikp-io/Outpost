@@ -66,8 +66,8 @@ export function ToolRow({
   return (
     <div
       className={cn(
-        "flex items-center gap-2.5 border bg-white/70 px-3 py-2 font-mono text-[12px] leading-[16px] text-ink transition-[opacity,border-color] duration-200",
-        active ? "border-orange opacity-100" : done ? "border-ink/25 opacity-100" : "border-ink/20 opacity-40",
+        "flex items-center gap-2.5 border bg-white/70 px-3 py-2 font-mono text-[12px] leading-[16px] text-ink transition-[opacity,border-color,color] duration-200",
+        active ? "border-orange opacity-100" : done ? "border-ink/25 opacity-100" : "border-ink/20 text-ink/70",
       )}
     >
       <span
