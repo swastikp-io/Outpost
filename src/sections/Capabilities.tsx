@@ -1,8 +1,10 @@
 import { useState } from "react";
 
 import { PixelIcon, type PixelIconName } from "@/components/PixelIcon";
-import { Reveal } from "@/components/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
+import { SpotlightCard } from "@/components/motion/SpotlightCard";
 import { SectionHeader } from "@/components/SectionHeader";
+import { useReducedMotionPref } from "@/hooks/useInView";
 import { cn } from "@/lib/utils";
 
 const SHARED = [
@@ -109,6 +111,76 @@ const LAYERS: { label: string; name: string; items: Capability[] }[] = [
   },
 ];
 
+const ALL_DISCIPLINES = LAYERS.flatMap((layer) => layer.items).sort(
+  (a, b) => Number(a.num) - Number(b.num),
+);
+
+function MarqueeStrip() {
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotionPref();
+
+  return (
+    <div
+      aria-label="Nine marketing disciplines marquee"
+      className="marquee-root relative overflow-hidden border-t border-b border-line bg-ink-deep py-4 text-cream"
+    >
+      <div className="flex items-center">
+        <div
+          className={cn("min-w-0 flex-1 overflow-hidden", reduced && "px-5 md:px-10")}
+          style={
+            reduced
+              ? undefined
+              : {
+                  maskImage:
+                    "linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%)",
+                }
+          }
+        >
+          {reduced ? (
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[12px] tracking-[0.04em] text-cream/80">
+              {ALL_DISCIPLINES.map((item) => (
+                <li key={item.num} className="flex items-center gap-2 whitespace-nowrap">
+                  <span aria-hidden="true" className="size-[5px] bg-pink" />
+                  <span className="text-orange">{item.num}</span>
+                  <span>{item.title}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="marquee-track" data-paused={paused ? "true" : "false"}>
+              {[0, 1].map((dup) => (
+                <ul
+                  key={dup}
+                  aria-hidden={dup === 1 || undefined}
+                  className="flex shrink-0 items-center gap-8 pr-8 font-mono text-[12px] tracking-[0.04em] text-cream/80"
+                >
+                  {ALL_DISCIPLINES.map((item) => (
+                    <li key={`${dup}-${item.num}`} className="flex items-center gap-2.5 whitespace-nowrap">
+                      <span aria-hidden="true" className="size-[5px] bg-pink" />
+                      <span className="text-orange">{item.num}</span>
+                      <span>{item.title}</span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {!reduced ? (
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            className="mr-4 ml-3 shrink-0 cursor-pointer border border-line bg-ink px-2.5 py-1 font-mono text-[11px] leading-[14px] tracking-[0.04em] text-cream/80 transition-colors hover:border-cream/50 hover:text-cream md:mr-8"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
 export function Capabilities() {
   const [active, setActive] = useState<Shared[]>([]);
 
@@ -128,39 +200,54 @@ export function Capabilities() {
         {/* A board, not cards: row-label column + three equal columns, 1px dividers. */}
         <div className="mt-10 border-b border-ink lg:mt-12">
           {LAYERS.map((layer) => (
-            <Reveal
+            <div
               key={layer.name}
               className="grid border-t border-ink lg:grid-cols-[190px_minmax(0,1fr)]"
             >
-              <div className="py-6 md:border-b md:border-ink lg:border-b-0 lg:pr-6">
+              <Reveal className="py-6 md:border-b md:border-ink lg:border-b-0 lg:pr-6">
                 <p className="label-mono text-[12px] text-ink/70">{layer.label}</p>
                 <h3 className="mt-3 text-[22px] leading-[28px]">{layer.name}</h3>
-              </div>
+              </Reveal>
               <ul className="grid md:grid-cols-3">
-                {layer.items.map((item) => (
-                  <li
+                {layer.items.map((item, itemIndex) => (
+                  <Reveal
+                    as="li"
                     key={item.num}
-                    onMouseEnter={() => setActive(item.uses)}
-                    onMouseLeave={() => setActive([])}
-                    className="relative border-t border-ink/25 px-0 py-6 transition-colors duration-150 hover:bg-cream-2 md:min-h-[216px] md:border-t-0 md:border-l md:border-ink md:px-6 md:first:border-l-0 lg:first:border-l"
+                    delay={60 + itemIndex * 55}
+                    className="border-t border-ink/25 md:border-t-0 md:border-l md:border-ink md:first:border-l-0 lg:first:border-l"
                   >
-                    <p className="font-mono text-[11px] leading-[14px] tracking-[0.08em] text-ink/70">
-                      {item.num}
-                    </p>
-                    <PixelIcon
-                      name={item.icon}
-                      className="absolute top-6 right-1 size-9 md:right-5 md:size-[44px]"
-                    />
-                    <h4 className="mt-5 max-w-[250px] pr-12 text-[20px] leading-[24px] md:mt-9 md:pr-0">
-                      {item.title}
-                    </h4>
-                    <p className="mt-3 max-w-[250px] text-[16px] leading-[24px] text-ink/75">
-                      {item.body}
-                    </p>
-                  </li>
+                    <SpotlightCard
+                      variant="light"
+                      onMouseEnter={() => setActive(item.uses)}
+                      onMouseLeave={() => setActive([])}
+                      onFocus={() => setActive(item.uses)}
+                      onBlur={() => setActive([])}
+                      tabIndex={0}
+                      className={cn(
+                        "h-full px-0 py-6 outline-offset-[-2px] transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] md:min-h-[216px] md:px-6",
+                        "[@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-cream-2",
+                      )}
+                    >
+                      <div className="relative z-10">
+                        <p className="font-mono text-[11px] leading-[14px] tracking-[0.08em] text-ink/70">
+                          {item.num}
+                        </p>
+                        <PixelIcon
+                          name={item.icon}
+                          className="absolute top-0 right-1 size-9 md:-right-1 md:size-[44px]"
+                        />
+                        <h4 className="mt-5 max-w-[250px] pr-12 text-[20px] leading-[24px] md:mt-9 md:pr-0">
+                          {item.title}
+                        </h4>
+                        <p className="mt-3 max-w-[250px] text-[16px] leading-[24px] text-ink/75">
+                          {item.body}
+                        </p>
+                      </div>
+                    </SpotlightCard>
+                  </Reveal>
                 ))}
               </ul>
-            </Reveal>
+            </div>
           ))}
         </div>
 
@@ -177,11 +264,14 @@ export function Capabilities() {
                 <li
                   key={chip}
                   className={cn(
-                    "flex items-center gap-2.5 px-3 py-2 font-mono text-[13px] leading-[16px] transition-colors duration-150",
+                    "flex items-center gap-2.5 px-3 py-2 font-mono text-[13px] leading-[16px] transition-[background-color,color,transform] duration-150",
                     on ? "bg-pink text-ink" : "bg-line text-cream",
                   )}
                 >
-                  <span aria-hidden="true" className={cn("size-[5px]", on ? "bg-ink" : "bg-orange")} />
+                  <span
+                    aria-hidden="true"
+                    className={cn("size-[5px]", on ? "bg-ink" : "bg-orange")}
+                  />
                   {chip}
                 </li>
               );
@@ -189,6 +279,9 @@ export function Capabilities() {
           </ul>
         </div>
       </div>
+
+      {/* Slow looping marquee strip of the nine discipline names between Capabilities and How it works */}
+      <MarqueeStrip />
     </section>
   );
 }
