@@ -1,6 +1,6 @@
 import { Eyebrow } from "@/components/Eyebrow";
 import { PixelButton } from "@/components/PixelButton";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/Reveal";
 
 function LinkedInIcon() {
   return (
@@ -18,20 +18,13 @@ function XIcon() {
   );
 }
 
-const PARAGRAPHS = [
-  "Every time I wanted to plan a campaign strategy, run a campaign, or do any marketing work with an AI tool, I had to gather information from many different places and hand it to that tool first. That meant digging through docs and pulling together context just to get started. And I had to repeat the whole process every week.",
-  "The bottleneck was never creativity. It was memory. Every session started from zero, with no memory of my product, my customers, the decisions I had made, or what I had already tried.",
-  "So I’m building Outpost. It gives Claude your company context, memory, and specialist marketing capabilities, so the work starts from what you already know. Setup takes about fifteen minutes, and memory builds from there as you work.",
-  "Outpost is still early, and early access invites go out in batches. I’ll share what I learn while building it on LinkedIn and X. If this is a problem you run into too, you can join the waitlist below.",
-];
-
 export function FounderLetter() {
   return (
     <section id="founder" aria-labelledby="founder-title" className="bg-ink text-cream">
       <div className="wrap py-20 lg:py-28 2xl:py-section">
         <div className="mx-auto max-w-[660px]">
-          <article className="border border-line bg-ink-2 p-7 sm:p-10 md:p-12">
-            <Reveal>
+          <Reveal>
+            <article className="border border-line bg-ink-2 p-7 sm:p-10 md:p-12">
               <Eyebrow>A note from the founder</Eyebrow>
               <h2
                 id="founder-title"
@@ -39,59 +32,73 @@ export function FounderLetter() {
               >
                 Why I&apos;m building Outpost
               </h2>
-            </Reveal>
 
-            <Reveal as="p" delay={60} className="mt-8 text-body text-cream/85">
-              Hi,
-            </Reveal>
+              <p className="mt-8 text-body text-cream/85">Hi,</p>
 
-            <div className="mt-6 space-y-6 text-body text-cream/85">
-              {PARAGRAPHS.map((text, i) => (
-                <Reveal as="p" key={i} delay={90 + i * 70}>
-                  {text}
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal as="p" delay={120} className="mt-8 text-body text-cream">
-              Swastik
-            </Reveal>
-
-            <Reveal delay={180} className="mt-8 border-t border-line pt-6">
-              <p className="font-display text-[20px] leading-[26px] font-medium text-cream">
-                Swastik Patel
-              </p>
-              <p className="mt-1 text-[15px] leading-[22px] text-cream/70">Founder, Outpost</p>
-              <div className="mt-4 flex items-center gap-3">
-                <a
-                  href="https://www.linkedin.com/in/swastik-patel-515b6138b/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Swastik Patel on LinkedIn"
-                  className="underline-draw inline-flex min-h-9 min-w-9 items-center justify-center border border-line text-cream/75 transition-colors hover:border-cream/40 hover:text-cream"
-                >
-                  <LinkedInIcon />
-                </a>
-                <a
-                  href="https://x.com/_swastik0x"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Swastik Patel on X"
-                  className="underline-draw inline-flex min-h-9 min-w-9 items-center justify-center border border-line text-cream/75 transition-colors hover:border-cream/40 hover:text-cream"
-                >
-                  <XIcon />
-                </a>
+              <div className="mt-6 space-y-6 text-body text-cream/85">
+                <p>
+                  Every time I wanted to plan a campaign strategy, run a campaign, or do any
+                  marketing work with an AI tool, I had to gather information from many different
+                  places and hand it to that tool first. That meant digging through docs and
+                  pulling together context just to get started. And I had to repeat the whole
+                  process every week.
+                </p>
+                <p>
+                  The bottleneck was never creativity. It was memory. Every session started from
+                  zero, with no memory of my product, my customers, the decisions I had made, or what
+                  I had already tried.
+                </p>
+                <p>
+                  So I&apos;m building Outpost. It gives Claude your company context, memory, and
+                  specialist marketing capabilities, so the work starts from what you already know.
+                  Setup takes about fifteen minutes, and memory builds from there as you work.
+                </p>
+                <p>
+                  Outpost is still early, and early access invites go out in batches. I&apos;ll
+                  share what I learn while building it on LinkedIn and X. If this is a problem you
+                  run into too, you can join the waitlist below.
+                </p>
               </div>
-            </Reveal>
 
-            <Reveal delay={220} className="mt-8">
-              <PixelButton variant="cream" href="#waitlist">
-                Join the waitlist
-              </PixelButton>
-            </Reveal>
-          </article>
+              <p className="mt-8 text-body text-cream">Swastik</p>
+
+              <div className="mt-8 border-t border-line pt-6">
+                <p className="font-display text-[20px] leading-[26px] font-medium text-cream">
+                  Swastik Patel
+                </p>
+                <p className="mt-1 text-[15px] leading-[22px] text-cream/70">Founder, Outpost</p>
+                <div className="mt-4 flex items-center gap-3">
+                  <a
+                    href="https://www.linkedin.com/in/swastik-patel-515b6138b/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Swastik Patel on LinkedIn"
+                    className="inline-flex min-h-9 min-w-9 items-center justify-center border border-line text-cream/75 transition-colors hover:border-cream/40 hover:text-cream"
+                  >
+                    <LinkedInIcon />
+                  </a>
+                  <a
+                    href="https://x.com/_swastik0x"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Swastik Patel on X"
+                    className="inline-flex min-h-9 min-w-9 items-center justify-center border border-line text-cream/75 transition-colors hover:border-cream/40 hover:text-cream"
+                  >
+                    <XIcon />
+                  </a>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <PixelButton variant="cream" href="#waitlist">
+                  Join the waitlist
+                </PixelButton>
+              </div>
+            </article>
+          </Reveal>
         </div>
       </div>
     </section>
   );
 }
+

@@ -1,9 +1,6 @@
-import { m } from "motion/react";
-
 import { DitherField, type DitherBlob } from "@/components/DitherField";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/Reveal";
 import { WaitlistForm } from "@/components/WaitlistForm";
-import { useInView, useReducedMotionPref } from "@/hooks/useInView";
 
 const DATA_PRIVACY_NOTE = {
   heading: "What Outpost stores and who sees it",
@@ -24,33 +21,7 @@ const BAND_BLOBS: DitherBlob[] = [
   { x: 0.96, y: 0.98, r: 0.2, strength: 0.85 },
 ];
 
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-function TrustTick({ inView, delay, reduced }: { inView: boolean; delay: number; reduced: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      className="mt-1 size-4 shrink-0 text-pink"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="square"
-      aria-hidden="true"
-    >
-      <m.path
-        d="M3 8.5 L6.5 12 L13 4.5"
-        initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
-        animate={inView || reduced ? { pathLength: 1 } : { pathLength: 0 }}
-        transition={{ duration: reduced ? 0 : 0.42, delay: reduced ? 0 : delay, ease: EASE }}
-      />
-    </svg>
-  );
-}
-
 export function JoinWaitlist() {
-  const [trustRef, trustInView] = useInView<HTMLDivElement>({ threshold: 0.25 });
-  const reduced = useReducedMotionPref();
-
   return (
     <section
       id="waitlist"
@@ -84,29 +55,14 @@ export function JoinWaitlist() {
             note="No spam, unsubscribe anytime — we’ll only email about Outpost access"
           />
         </Reveal>
-        <div ref={trustRef} className="mx-auto mt-10 max-w-[640px]">
-          <Reveal delay={160}>
-            <p className="label-mono text-cream/70">{DATA_PRIVACY_NOTE.heading}</p>
-          </Reveal>
-          <ul className="mt-4 space-y-2.5 text-left text-[16px] leading-[24px] text-cream/80 md:text-[17px] md:leading-[26px] sm:inline-block">
-            {DATA_PRIVACY_NOTE.lines.map((line, i) => (
-              <m.li
-                key={line}
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
-                animate={trustInView || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                transition={{
-                  duration: reduced ? 0.2 : 0.42,
-                  delay: reduced ? 0 : 0.14 + i * 0.1,
-                  ease: EASE,
-                }}
-                className="flex items-start gap-2.5"
-              >
-                <TrustTick inView={trustInView} delay={0.18 + i * 0.12} reduced={reduced} />
-                <span>{line}</span>
-              </m.li>
+        <Reveal delay={180} className="mx-auto mt-10 max-w-[620px]">
+          <p className="label-mono text-cream/70">{DATA_PRIVACY_NOTE.heading}</p>
+          <div className="mt-3 space-y-1 text-[16px] leading-[24px] text-cream/80 md:text-[17px] md:leading-[28px]">
+            {DATA_PRIVACY_NOTE.lines.map((line) => (
+              <p key={line}>{line}</p>
             ))}
-          </ul>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

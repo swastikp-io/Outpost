@@ -21,13 +21,12 @@ const SIZES = {
 } as const;
 
 const FILLS = {
-  orange: "bg-orange [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-orange-hover",
-  cream: "bg-cream [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-cream-2",
+  orange: "bg-orange group-hover:bg-orange-hover",
+  cream: "bg-cream group-hover:bg-cream-2",
 } as const;
 
 // Stepped-corner button. The fill is a clipped layer so the focus ring on the
-// button itself is never cut off by the clip-path. Includes subtle hover arrow
-// slide (fine pointers only) and crisp press-scale on click.
+// button itself is never cut off by the clip-path.
 export function PixelButton({
   children,
   variant = "orange",
@@ -40,7 +39,7 @@ export function PixelButton({
   className,
 }: Props) {
   const classes = cn(
-    "group relative inline-flex shrink-0 cursor-pointer items-center justify-between font-medium text-ink select-none transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.975]",
+    "group relative inline-flex shrink-0 cursor-pointer items-center justify-between font-medium text-ink select-none",
     SIZES[size],
     block && "flex w-full",
     className,
@@ -55,16 +54,10 @@ export function PixelButton({
       <span
         aria-hidden="true"
         className={cn(
-          "relative flex size-[10px] shrink-0 items-center justify-center transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-[3px]",
+          "relative size-[7px] shrink-0 bg-ink transition-transform duration-150 group-hover:translate-x-[3px]",
           loading && "sq-pulse",
         )}
-      >
-        {loading ? (
-          <span className="size-[7px] bg-ink" />
-        ) : (
-          <span className="size-[7px] bg-ink" />
-        )}
-      </span>
+      />
     </>
   );
 

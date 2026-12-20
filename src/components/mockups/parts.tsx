@@ -5,7 +5,13 @@ import { cn } from "@/lib/utils";
 // Small pieces shared by the hero windows and the How it works mini screens.
 // All data is fictional (Lumen Labs).
 
-export function MockLabel({ children, className }: { children: ReactNode; className?: string }) {
+export function MockLabel({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string | undefined;
+}) {
   return (
     <p
       className={cn(
@@ -54,41 +60,19 @@ export function MockChip({ children }: { children: ReactNode }) {
   );
 }
 
-export function ToolRow({
-  name,
-  done = true,
-  active = false,
-}: {
-  name: string;
-  done?: boolean;
-  active?: boolean;
-}) {
+export function ToolRow({ name, done = true }: { name: string; done?: boolean }) {
   return (
     <div
       className={cn(
-        "flex items-center gap-2.5 border bg-white/70 px-3 py-2 font-mono text-[12px] leading-[16px] text-ink transition-[opacity,border-color,color] duration-200",
-        active ? "border-orange opacity-100" : done ? "border-ink/25 opacity-100" : "border-ink/20 text-ink/70",
+        "flex items-center gap-2.5 border border-ink/25 bg-white/70 px-3 py-2 font-mono text-[12px] leading-[16px] text-ink transition-opacity duration-200",
+        !done && "opacity-45",
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "size-[7px] shrink-0 transition-colors duration-200",
-          done ? "bg-orange" : active ? "bg-pink" : "bg-orange/60",
-        )}
-      />
+      <span aria-hidden="true" className="size-[7px] shrink-0 bg-orange" />
       <span className="min-w-0 flex-1 truncate">{name}</span>
-      {active && !done ? (
-        <span
-          aria-hidden="true"
-          className="tool-spinner size-3 shrink-0 border-[1.5px] border-ink/25 border-t-ink"
-          style={{ borderRadius: "9999px" }}
-        />
-      ) : (
-        <span aria-hidden="true" className={cn("shrink-0 text-ink", !done && "invisible")}>
-          ✓
-        </span>
-      )}
+      <span aria-hidden="true" className={cn("shrink-0 text-ink", !done && "invisible")}>
+        ✓
+      </span>
     </div>
   );
 }
