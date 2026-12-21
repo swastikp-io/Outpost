@@ -7,17 +7,20 @@
 @import "tw-animate-css";
 @import "@fontsource-variable/inter/opsz.css";
 @import "@fontsource/jetbrains-mono/400.css";
+
 @import "@fontsource/jetbrains-mono/500.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /* Outpost design tokens (Design system page of the design PDF). Colours are oklch; hex in comments. */
 @theme {
-  --breakpoint-2xl: 90rem; /* 1440 design canvas */
+  --breakpoint-2xl: 90rem;
+  /* 1440 design canvas */
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display--font-variation-settings: "opsz" 32; /* Inter Display */
+  --font-display--font-variation-settings: "opsz" 32;
+  /* Inter Display */
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --text-h1: 92px;
@@ -104,20 +107,34 @@
 
 :root {
   --radius: 0px;
-  --ink: oklch(0.2443 0.0087 317.71); /* #221F23 */
-  --ink-2: oklch(0.2780 0.0100 312.09); /* #2A272C */
-  --ink-deep: oklch(0.2170 0.0065 314.68); /* #1B191C */
-  --line: oklch(0.3513 0.0131 310.95); /* #3D3940 */
-  --cream: oklch(0.9714 0.0240 96.57); /* #FAF6E4 */
-  --cream-2: oklch(0.9442 0.0295 96.41); /* #F2EDD7 */
-  --pink: oklch(0.7121 0.2070 354.83); /* #FF5EA9 */
-  --orange: oklch(0.7038 0.1946 40.92); /* #FF6B2C */
-  --orange-hover: oklch(0.6616 0.1987 39.38); /* #F25A1B */
-  --orange-deep: oklch(0.5318 0.1605 39.78); /* #B5410E */
-  --peach: oklch(0.7932 0.1381 54.98); /* #FFA25F */
-  --blush: oklch(0.8542 0.0793 28.41); /* #FFBCB2 */
-  --brown: oklch(0.3567 0.0710 40.06); /* #5B2E1E */
-  --mint: oklch(0.8386 0.1285 155.58); /* #7FE3A6 */
+  --ink: oklch(0.2443 0.0087 317.71);
+  /* #221F23 */
+  --ink-2: oklch(0.2780 0.0100 312.09);
+  /* #2A272C */
+  --ink-deep: oklch(0.2170 0.0065 314.68);
+  /* #1B191C */
+  --line: oklch(0.3513 0.0131 310.95);
+  /* #3D3940 */
+  --cream: oklch(0.9714 0.0240 96.57);
+  /* #FAF6E4 */
+  --cream-2: oklch(0.9442 0.0295 96.41);
+  /* #F2EDD7 */
+  --pink: oklch(0.7121 0.2070 354.83);
+  /* #FF5EA9 */
+  --orange: oklch(0.7038 0.1946 40.92);
+  /* #FF6B2C */
+  --orange-hover: oklch(0.6616 0.1987 39.38);
+  /* #F25A1B */
+  --orange-deep: oklch(0.5318 0.1605 39.78);
+  /* #B5410E */
+  --peach: oklch(0.7932 0.1381 54.98);
+  /* #FFA25F */
+  --blush: oklch(0.8542 0.0793 28.41);
+  /* #FFBCB2 */
+  --brown: oklch(0.3567 0.0710 40.06);
+  /* #5B2E1E */
+  --mint: oklch(0.8386 0.1285 155.58);
+  /* #7FE3A6 */
 
   --background: var(--ink);
   --foreground: var(--cream);
@@ -178,9 +195,11 @@
   width: 100%;
   max-width: calc(var(--container-content) + 2 * var(--spacing-gutter));
   padding-inline: 20px;
+
   @media (min-width: 48rem) {
     padding-inline: 40px;
   }
+
   @media (min-width: 80rem) {
     padding-inline: var(--spacing-gutter);
   }
@@ -188,20 +207,18 @@
 
 /* Stepped "pixel" corners that replace rounding: 6px notch. */
 @utility clip-step {
-  clip-path: polygon(
-    6px 0,
-    calc(100% - 6px) 0,
-    calc(100% - 6px) 6px,
-    100% 6px,
-    100% calc(100% - 6px),
-    calc(100% - 6px) calc(100% - 6px),
-    calc(100% - 6px) 100%,
-    6px 100%,
-    6px calc(100% - 6px),
-    0 calc(100% - 6px),
-    0 6px,
-    6px 6px
-  );
+  clip-path: polygon(6px 0,
+      calc(100% - 6px) 0,
+      calc(100% - 6px) 6px,
+      100% 6px,
+      100% calc(100% - 6px),
+      calc(100% - 6px) calc(100% - 6px),
+      calc(100% - 6px) 100%,
+      6px 100%,
+      6px calc(100% - 6px),
+      0 calc(100% - 6px),
+      0 6px,
+      6px 6px);
 }
 
 @utility label-mono {
@@ -221,6 +238,7 @@
     transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
+
 .reveal.is-in {
   opacity: 1;
   transform: none;
@@ -233,20 +251,24 @@
   transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.is-in > .track-fill,
+
+.is-in>.track-fill,
 .track-fill.is-in {
   transform: none;
 }
 
 @keyframes sq-pulse {
+
   0%,
   100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.15;
   }
 }
+
 .sq-pulse {
   animation: sq-pulse 600ms steps(2, jump-none) infinite;
 }
@@ -255,15 +277,18 @@
   html {
     scroll-behavior: auto;
   }
+
   .reveal,
   .track-fill {
     opacity: 1;
     transform: none;
     transition: none;
   }
+
   .sq-pulse {
     animation: none;
   }
+
   * {
     transition-duration: 0.01ms !important;
   }

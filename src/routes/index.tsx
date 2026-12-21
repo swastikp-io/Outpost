@@ -10,7 +10,9 @@ import { HowItWorks } from "@/sections/HowItWorks";
 import { JoinWaitlist } from "@/sections/JoinWaitlist";
 import { WhatIsOutpost } from "@/sections/WhatIsOutpost";
 
-const SITE_URL = (import.meta.env["VITE_SITE_URL"] || "").replace(/\/+$/, "");
+const SITE_URL = (
+  import.meta.env["VITE_SITE_URL"] || "https://outpost-lemon-nu.vercel.app"
+).replace(/\/+$/, "");
 const OG_IMAGE = SITE_URL ? `${SITE_URL}/og-image.jpg` : "/og-image.jpg";
 const OG_IMAGE_ALT = "Outpost — Your entire GTM function. One intelligent outpost.";
 const TITLE = "Outpost: your GTM function, in one outpost";
