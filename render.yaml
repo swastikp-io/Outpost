@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: outpost-waitlist
+    runtime: node
+    plan: free
+    buildCommand: echo "No build step needed"
+    startCommand: npm start
+    envVars:
+      - key: REDIRECT_URL
+        value: https://outpost-lemon-nu.vercel.app
