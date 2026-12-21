@@ -10,8 +10,8 @@ import { HowItWorks } from "@/sections/HowItWorks";
 import { JoinWaitlist } from "@/sections/JoinWaitlist";
 import { WhatIsOutpost } from "@/sections/WhatIsOutpost";
 
-const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://outpost-waitlist.onrender.com").replace(/\/+$/, "");
-const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+const SITE_URL = (import.meta.env["VITE_SITE_URL"] || "").replace(/\/+$/, "");
+const OG_IMAGE = SITE_URL ? `${SITE_URL}/og-image.jpg` : "/og-image.jpg";
 const OG_IMAGE_ALT = "Outpost — Your entire GTM function. One intelligent outpost.";
 const TITLE = "Outpost: your GTM function, in one outpost";
 const DESCRIPTION =
@@ -22,12 +22,14 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      { property: "og:url", content: `${SITE_URL}/` },
+      ...(SITE_URL ? [{ property: "og:url", content: `${SITE_URL}/` }] : []),
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
-      { property: "og:image:secure_url", content: OG_IMAGE },
+      ...(OG_IMAGE.startsWith("https://")
+        ? [{ property: "og:image:secure_url", content: OG_IMAGE }]
+        : []),
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1080" },
       { property: "og:image:height", content: "1080" },
