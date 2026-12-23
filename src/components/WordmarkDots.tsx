@@ -100,7 +100,7 @@ export function WordmarkDots() {
       viewBox={`0 0 ${width} ${height}`}
       fill="#A9C4FF"
       aria-hidden="true"
-      className="mx-auto block h-auto w-full max-w-[580px] select-none"
+      className="mx-auto block h-auto w-full max-w-[760px] select-none"
     >
       {WORDMARK_DATA.dots.map((d, idx) => (
         <rect

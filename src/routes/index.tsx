@@ -146,7 +146,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div id="top" className="min-h-screen overflow-x-clip bg-paper text-ink">
+    <div id="top" className="min-h-screen overflow-x-clip bg-charcoal text-ink">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:border focus:border-blue focus:bg-paper focus:px-4 focus:py-2 focus:font-sans focus:text-[14px] focus:text-ink"
@@ -196,9 +196,9 @@ function Index() {
         </section>
 
         {/* 3. Audience strip */}
-        <section aria-label="Who Outpost is built for" className="bg-paper pt-12 pb-6 md:pt-16">
+        <section aria-label="Who Outpost is built for" className="bg-charcoal pt-12 pb-6 md:pt-16">
           <div className="outpost-container">
-            <p className="type-small text-slate">Built for lean go-to-market teams in</p>
+            <p className="type-small text-paper">Built for lean go-to-market teams in</p>
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-5">
               {AUDIENCES.map((item, idx) => (
                 <li
@@ -215,9 +215,9 @@ function Index() {
         </section>
 
         {/* 4. Memory feature panels */}
-        <section id="what-it-remembers" className="outpost-section scroll-mt-[72px] bg-paper">
+        <section id="what-it-remembers" className="outpost-section scroll-mt-[72px] bg-charcoal">
           <div className="outpost-container">
-            <h2 className="type-section max-w-[520px] text-ink">
+            <h2 className="type-section max-w-[520px] text-paper">
               Memory for the work your company repeats.
             </h2>
 
@@ -288,10 +288,10 @@ function Index() {
         </section>
 
         {/* 6. One record, two places to work */}
-        <section className="outpost-section bg-paper">
+        <section className="outpost-section bg-charcoal">
           <div className="outpost-container">
-            <h2 className="type-section text-ink">One record, two places to work</h2>
-            <p className="type-body mt-3 text-slate">
+            <h2 className="type-section text-paper">One record, two places to work</h2>
+            <p className="type-body mt-3 text-rule">
               Manage it in the Outpost dashboard. Use it in Claude.
             </p>
 
@@ -302,15 +302,18 @@ function Index() {
         </section>
 
         {/* 7. Three steps */}
-        <section id="how-it-works" className="outpost-section scroll-mt-[72px] bg-paper pt-0">
+        <section id="how-it-works" className="outpost-section scroll-mt-[72px] bg-charcoal pt-0">
           <div className="outpost-container">
-            <h2 className="type-section text-ink">
+            <h2 className="type-section text-paper">
               Three steps to a Claude that knows your company
             </h2>
 
-            <ol className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+            <ol className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
               {STEPS.map((step) => (
-                <li key={step.title} className="flex flex-col">
+                <li
+                  key={step.title}
+                  className="flex flex-col border border-rule bg-paper p-7 sm:p-8"
+                >
                   <div className="flex h-[176px] items-center justify-center">
                     <DotArt
                       variant={step.art}
@@ -334,21 +337,21 @@ function Index() {
         {/* 8. FAQ */}
         <section
           id="faq"
-          className="outpost-section scroll-mt-[72px] border-t border-rule bg-paper"
+          className="outpost-section scroll-mt-[72px] border-t border-rule/20 bg-charcoal"
         >
           <div className="outpost-container">
-            <h2 className="type-section text-ink">Questions</h2>
+            <h2 className="type-section text-paper">Questions</h2>
 
-            <dl className="mt-10 border-t border-rule md:mt-12">
+            <dl className="mt-10 border-t border-rule/20 md:mt-12">
               {FAQS.map((item) => (
                 <div
                   key={item.question}
-                  className="grid grid-cols-1 gap-2 border-b border-rule py-7 md:grid-cols-12 md:items-baseline md:gap-6 md:py-8"
+                  className="grid grid-cols-1 gap-2 border-b border-rule/20 py-7 md:grid-cols-12 md:items-baseline md:gap-6 md:py-8"
                 >
-                  <dt className="font-serif text-[24px] leading-[30px] font-normal text-ink md:col-span-5">
+                  <dt className="font-serif text-[24px] leading-[30px] font-normal text-paper md:col-span-5">
                     {item.question}
                   </dt>
-                  <dd className="type-small text-slate md:col-span-7 md:text-[16px] md:leading-[26px]">
+                  <dd className="type-small text-rule md:col-span-7 md:text-[16px] md:leading-[26px]">
                     {item.answer}
                   </dd>
                 </div>
@@ -398,8 +401,8 @@ function Index() {
       </main>
 
       {/* 11. Footer */}
-      <footer className="bg-paper">
-        <div className="outpost-container py-14 md:py-16">
+      <footer className="flex min-h-[calc(100svh-72px)] flex-col justify-between bg-paper">
+        <div className="outpost-container flex flex-1 flex-col justify-center py-16 md:py-24">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-6">
             <div className="md:col-span-5">
               <a
@@ -465,7 +468,7 @@ function Index() {
           </div>
         </div>
 
-        <div className="border-t border-rule px-5 py-10 md:py-12">
+        <div className="border-t border-rule px-5 py-14 md:py-20">
           <WordmarkDots />
         </div>
       </footer>

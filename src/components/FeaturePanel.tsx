@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { PanelCrosshairs } from "@/components/Crosshair";
 import { DotArt, type DotArtVariant } from "@/components/DotArt";
@@ -18,6 +18,8 @@ type FeaturePanelProps = {
   groupId: string;
 };
 
+const CYCLE_INTERVAL_MS = 1000;
+
 export function FeaturePanel({
   imageSrc,
   imageAlt,
@@ -28,7 +30,30 @@ export function FeaturePanel({
   groupId,
 }: FeaturePanelProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isFocusWithin, setIsFocusWithin] = useState(false);
+  const [resetTick, setResetTick] = useState(0);
   const current = items[selectedIndex] ?? items[0]!;
+
+  useEffect(() => {
+    if (items.length <= 1 || isFocusWithin) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setSelectedIndex((prev) => (prev + 1) % items.length);
+    }, CYCLE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [items.length, isFocusWithin, resetTick]);
+
+  function handleSelect(idx: number) {
+    setSelectedIndex(idx);
+    setResetTick((tick) => tick + 1);
+  }
 
   return (
     <article className="flex flex-col">
@@ -47,16 +72,28 @@ export function FeaturePanel({
 
           {/* Dot-matrix drawing updating with the selected item */}
           <div className="flex min-h-[168px] flex-1 items-center justify-center py-2">
-            <DotArt
-              variant={current.art}
-              color="#1450DC"
-              cellSize={6}
-              className="h-auto max-w-[196px]"
-            />
+            <div key={current.art} className="dot-art-swap">
+              <DotArt
+                variant={current.art}
+                color="#1450DC"
+                cellSize={6}
+                className="h-auto max-w-[196px]"
+              />
+            </div>
           </div>
 
           {/* Interactive bracket selector list */}
-          <div role="radiogroup" aria-label={title} className="mt-4 flex flex-col">
+          <div
+            role="radiogroup"
+            aria-label={title}
+            onFocusCapture={() => setIsFocusWithin(true)}
+            onBlurCapture={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setIsFocusWithin(false);
+              }
+            }}
+            className="mt-4 flex flex-col"
+          >
             {items.map((item, idx) => {
               const selected = idx === selectedIndex;
               return (
@@ -66,7 +103,7 @@ export function FeaturePanel({
                   type="button"
                   role="radio"
                   aria-checked={selected}
-                  onClick={() => setSelectedIndex(idx)}
+                  onClick={() => handleSelect(idx)}
                   className={`flex min-h-[44px] w-full cursor-pointer items-center gap-3 text-left font-sans text-[16px] leading-[22px] transition-colors ${
                     selected ? "font-medium text-ink" : "font-normal text-slate hover:text-ink"
                   }`}

@@ -79,9 +79,13 @@ export function HeroDiagram() {
           <path key={p.label} d={p.d} stroke="#A9C4FF" strokeWidth="1" opacity="0.72" />
         ))}
 
-        {/* Resting signal squares on the middle Competitors line (matches PDF p.9) */}
-        <rect x="180" y="153.5" width="12" height="5" fill="#A9C4FF" />
-        <rect x="197" y="153.5" width="12" height="5" fill="#FFFFFF" />
+        {/* Resting signal squares on the middle Competitors line (reduced-motion fallback, matches PDF p.9) */}
+        {!animate ? (
+          <>
+            <rect x="180" y="153.5" width="12" height="5" fill="#A9C4FF" />
+            <rect x="197" y="153.5" width="12" height="5" fill="#FFFFFF" />
+          </>
+        ) : null}
 
         {/* Horizontal connector from Outpost matrix to Memory grid */}
         <line x1="592" y1="156" x2="682" y2="156" stroke="#A9C4FF" strokeWidth="1" opacity="0.72" />
@@ -97,75 +101,79 @@ export function HeroDiagram() {
           opacity="0.72"
         />
 
-        {/* Once-only traveling squares left to right (skipped under reduced motion) */}
+        {/* Continuous left-to-right traveling squares (skipped under reduced motion) */}
         {animate ? (
           <>
             {INPUT_PATHS.map((p, idx) => (
               <rect
                 key={`pulse-${p.label}`}
-                x="-4"
-                y="-3"
-                width="8"
-                height="6"
+                x="-5"
+                y="-2.5"
+                width="10"
+                height="5"
                 fill={idx === 2 ? "#FFFFFF" : "#A9C4FF"}
                 opacity="0"
               >
                 <animateMotion
-                  dur="1.05s"
+                  dur="2.8s"
                   begin={p.delay}
-                  repeatCount="1"
-                  fill="freeze"
+                  repeatCount="indefinite"
+                  keyPoints="0;1;1"
+                  keyTimes="0;0.58;1"
+                  calcMode="spline"
+                  keySplines="0.25 0.1 0.25 1;0 0 1 1"
                   path={p.d}
                 />
                 <animate
                   attributeName="opacity"
-                  values="0;1;1;0"
-                  keyTimes="0;0.1;0.88;1"
-                  dur="1.05s"
+                  values="0;1;1;0;0"
+                  keyTimes="0;0.08;0.52;0.58;1"
+                  dur="2.8s"
                   begin={p.delay}
-                  repeatCount="1"
-                  fill="freeze"
+                  repeatCount="indefinite"
                 />
               </rect>
             ))}
 
             {/* Pulse crossing from Outpost into Memory */}
-            <rect x="-5" y="-3" width="10" height="6" fill="#FFFFFF" opacity="0">
+            <rect x="-6" y="-2.5" width="12" height="5" fill="#FFFFFF" opacity="0">
               <animateMotion
-                dur="0.55s"
-                begin="0.95s"
-                repeatCount="1"
-                fill="freeze"
+                dur="2.8s"
+                begin="0.9s"
+                repeatCount="indefinite"
+                keyPoints="0;1;1"
+                keyTimes="0;0.4;1"
+                calcMode="linear"
                 path="M 592 156 L 682 156"
               />
               <animate
                 attributeName="opacity"
-                values="0;1;1;0"
-                keyTimes="0;0.12;0.85;1"
-                dur="0.55s"
-                begin="0.95s"
-                repeatCount="1"
-                fill="freeze"
+                values="0;1;1;0;0"
+                keyTimes="0;0.06;0.34;0.4;1"
+                dur="2.8s"
+                begin="0.9s"
+                repeatCount="indefinite"
               />
             </rect>
 
             {/* Pulse crossing from Memory past amber + into Claude */}
-            <rect x="-5" y="-3" width="10" height="6" fill="#FFC45C" opacity="0">
+            <rect x="-6" y="-2.5" width="12" height="5" fill="#FFC45C" opacity="0">
               <animateMotion
-                dur="0.6s"
-                begin="1.45s"
-                repeatCount="1"
-                fill="freeze"
+                dur="2.8s"
+                begin="1.65s"
+                repeatCount="indefinite"
+                keyPoints="0;1;1"
+                keyTimes="0;0.4;1"
+                calcMode="linear"
                 path="M 932 156 L 1044 156"
               />
               <animate
                 attributeName="opacity"
-                values="0;1;1;0"
-                keyTimes="0;0.15;0.85;1"
-                dur="0.6s"
-                begin="1.45s"
-                repeatCount="1"
-                fill="freeze"
+                values="0;1;1;0;0"
+                keyTimes="0;0.06;0.34;0.4;1"
+                dur="2.8s"
+                begin="1.65s"
+                repeatCount="indefinite"
               />
             </rect>
           </>

@@ -104,7 +104,11 @@ export function SiteNav() {
                 onBlue ? "border-paper bg-blue text-paper" : "border-blue bg-paper text-blue"
               }`}
             >
-              <OutpostMark size={18} className="outpost-btn-mark" />
+              <OutpostMark
+                size={18}
+                variant={onBlue ? "white-split" : "solid"}
+                className="outpost-btn-mark"
+              />
             </span>
             <span className="flex items-center px-5 whitespace-nowrap">JOIN THE WAITLIST</span>
           </a>
@@ -157,7 +161,7 @@ export function SiteNav() {
             className="outpost-btn type-action mt-5 inline-flex h-[48px] w-full items-stretch border border-blue bg-blue text-paper"
           >
             <span className="flex w-[48px] shrink-0 items-center justify-center border-r border-blue bg-paper text-blue">
-              <OutpostMark size={18} className="outpost-btn-mark" />
+              <OutpostMark size={18} variant="solid" className="outpost-btn-mark" />
             </span>
             <span className="flex flex-1 items-center justify-center px-4 whitespace-nowrap">
               JOIN THE WAITLIST

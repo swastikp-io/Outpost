@@ -1,33 +1,14 @@
 import { OutpostMark } from "@/components/Mark";
 
 /**
- * Architectural 12x3 grid diagram: Dashboard — Outpost mark — Claude ("through MCP").
- * Matches PDF p.11; collapses cleanly to a vertical stack on mobile.
+ * Connection diagram: Dashboard — Outpost mark — Claude ("through MCP").
+ * Collapses cleanly to a vertical stack on mobile.
  */
 export function ConnectionDiagram() {
   return (
     <div className="w-full" aria-hidden="true">
-      {/* Desktop / Tablet horizontal grid diagram */}
+      {/* Desktop / Tablet horizontal diagram */}
       <div className="relative hidden h-[216px] w-full overflow-hidden border border-rule bg-paper md:block">
-        {/* Background 12x3 architectural grid */}
-        <div
-          className="absolute inset-0 grid grid-cols-12 grid-rows-3"
-          style={{ pointerEvents: "none" }}
-        >
-          {Array.from({ length: 36 }).map((_, i) => {
-            const col = i % 12;
-            const row = Math.floor(i / 12);
-            return (
-              <div
-                key={i}
-                className={`${col < 11 ? "border-r border-rule" : ""} ${
-                  row < 2 ? "border-b border-rule" : ""
-                }`}
-              />
-            );
-          })}
-        </div>
-
         {/* Dashed horizontal connector line */}
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
