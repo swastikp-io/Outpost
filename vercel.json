@@ -1,4 +1,41 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build"
+  "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/compare/claude-projects",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/chatgpt-projects",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/jasper",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/copy-ai",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/hubspot",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/notion",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/compare",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }

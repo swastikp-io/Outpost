@@ -1,249 +1,187 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
-import { PixelButton } from "./PixelButton";
+import { OutpostMark } from "@/components/Mark";
 import { captureFirstTouchAttribution, getFirstTouchAttribution } from "@/lib/attribution";
-import {
-  EMAIL_ERROR,
-  isValidEmail,
-  submitWaitlist,
-  submitWaitlistAttribution,
-  toCtaLocation,
-} from "@/lib/waitlist";
-import { cn } from "@/lib/utils";
+import { isValidEmail, submitWaitlist, type WaitlistSource } from "@/lib/waitlist";
 
-const OFFER = {
-  line: "Founding members get invited first and get a guided company-context setup.",
-  firstInviteDate: "", // leave empty until decided; if empty, render nothing about timing
+const ERROR_INVALID_EMAIL = "Enter a full email address, like name@company.com.";
+const ERROR_FAILED = "We couldn't save your email. Check your connection and try again.";
+const JOINED_MESSAGE = "You're on the list. We'll email you when access opens.";
+
+type WaitlistFormProps = {
+  source: WaitlistSource;
+  surface: "blue" | "light";
+  idPrefix: string;
 };
 
-const HEARD_FROM_OPTIONS = [
-  "LinkedIn",
-  "X",
-  "Friend or colleague",
-  "Claude/Anthropic community",
-  "Search",
-  "Other",
-] as const;
+type FormState = "idle" | "error" | "sending" | "joined" | "failed";
 
-type Props = {
-  /** Which form this is: stacked in the hero, one inline box in the closing band. */
-  source: "hero" | "footer";
-  cta?: string;
-  note?: ReactNode;
-};
-
-type Status = "idle" | "loading" | "success";
-
-export function WaitlistForm({ source, cta = "Join the waitlist", note }: Props) {
-  const inline = source === "footer";
+export function WaitlistForm({ source, surface, idPrefix }: WaitlistFormProps) {
   const [email, setEmail] = useState("");
-  const [submittedEmail, setSubmittedEmail] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [status, setStatus] = useState<Status>("idle");
-  const [heardFromSending, setHeardFromSending] = useState(false);
-  const [heardFromDone, setHeardFromDone] = useState(false);
+  const [state, setState] = useState<FormState>("idle");
   const inputRef = useRef<HTMLInputElement>(null);
-  const successRef = useRef<HTMLDivElement>(null);
-  const inputId = `waitlist-email-${source}`;
-  const errorId = `waitlist-error-${source}`;
+  const statusRef = useRef<HTMLDivElement>(null);
 
-  const inviteDate = OFFER.firstInviteDate.trim();
-  const offerCopy = inviteDate ? `${OFFER.line} First invites: ${inviteDate}.` : OFFER.line;
+  const inputId = `${idPrefix}-email`;
+  const feedbackId = `${idPrefix}-feedback`;
+  const isBlue = surface === "blue";
 
   useEffect(() => {
     captureFirstTouchAttribution();
   }, []);
 
   useEffect(() => {
-    if (status === "success") successRef.current?.focus({ preventScroll: true });
-  }, [status]);
+    if (state === "joined") {
+      statusRef.current?.focus({ preventScroll: true });
+    }
+  }, [state]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status !== "idle") return;
+    if (state === "sending" || state === "joined") return;
+
     if (!isValidEmail(email)) {
-      setError(EMAIL_ERROR);
+      setState("error");
       inputRef.current?.focus();
       return;
     }
-    setError(null);
-    setStatus("loading");
+
+    setState("sending");
     const attribution = getFirstTouchAttribution();
-    const cta_location = toCtaLocation(source);
+
     try {
-      // A duplicate address resolves the same way: never reveal it was already on the list.
       await submitWaitlist(email, source, attribution);
-      setSubmittedEmail(email.trim().toLowerCase());
-      setStatus("success");
-      window.__lovableEvents?.track?.("project.waitlist_submit", {
-        source,
-        cta_location,
-        ...attribution,
-      });
+      setState("joined");
     } catch {
-      setStatus("idle");
-      setError("That didn’t go through. Please try again.");
+      // Keep the typed value in the field so the user can retry without retyping.
+      setState("failed");
     }
   }
 
-  async function handleHeardFromSelect(option: string) {
-    if (heardFromSending || heardFromDone) return;
-    setHeardFromSending(true);
-    try {
-      await submitWaitlistAttribution(submittedEmail || email, option, source);
-      window.__lovableEvents?.track?.("project.waitlist_attribution", {
-        source,
-        cta_location: toCtaLocation(source),
-        how_did_you_hear: option,
-      });
-    } finally {
-      setHeardFromSending(false);
-      setHeardFromDone(true);
+  function handleChange(value: string) {
+    setEmail(value);
+    if (state === "error" || state === "failed") {
+      setState("idle");
     }
   }
 
-  function handleBlur() {
-    if (email.trim() === "") return;
-    setError(isValidEmail(email) ? null : EMAIL_ERROR);
-  }
+  const isError = state === "error";
+  const isFailed = state === "failed";
+  const isSending = state === "sending";
+  const hasInvalidBorder = isError || isFailed;
 
-  const loading = status === "loading";
-  const ring = error ? "bg-orange" : "bg-transparent focus-within:bg-pink";
+  if (state === "joined") {
+    return (
+      <div
+        ref={statusRef}
+        tabIndex={-1}
+        role="status"
+        aria-live="polite"
+        className={`flex min-h-[56px] w-full items-center gap-3 border px-4 py-3.5 text-left outline-offset-2 ${
+          isBlue ? "focus-on-blue border-paper bg-paper text-ink" : "border-blue bg-mist text-ink"
+        }`}
+      >
+        <span aria-hidden="true" className="inline-block size-2 shrink-0 bg-blue" />
+        <p className="font-sans text-[15px] leading-[22px] text-ink">{JOINED_MESSAGE}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full text-left">
-      {status === "success" ? (
+      <form noValidate onSubmit={handleSubmit}>
+        <label htmlFor={inputId} className="sr-only">
+          Work email
+        </label>
+
+        {/* Desktop: single shared 56px frame. Mobile: field and button stacked full-width. */}
         <div
-          ref={successRef}
-          tabIndex={-1}
-          role="status"
-          className={cn(
-            "clip-step flex flex-col justify-center bg-cream px-6 py-5 text-ink outline-hidden",
-            inline
-              ? "min-h-[152px] sm:min-h-[96px] sm:items-center sm:text-center"
-              : "min-h-[144px]",
-          )}
+          className={`flex flex-col gap-2 sm:flex-row sm:items-stretch sm:gap-0 sm:border sm:p-[5px] ${
+            isBlue
+              ? hasInvalidBorder
+                ? "sm:border-error sm:bg-paper"
+                : "sm:border-paper sm:bg-paper"
+              : hasInvalidBorder
+                ? "sm:border-error sm:bg-paper"
+                : "sm:border-[#A9C4FF] sm:bg-paper focus-within:sm:outline-2 focus-within:sm:outline-offset-2 focus-within:sm:outline-blue"
+          } ${
+            isBlue
+              ? "focus-within:sm:outline-2 focus-within:sm:outline-offset-2 focus-within:sm:outline-paper"
+              : ""
+          }`}
         >
-          <p className="label-mono flex items-center gap-2.5 text-ink/75">
-            <span aria-hidden="true" className="size-2 bg-pink" />
-            You’re on the list
-          </p>
-          <p className="mt-2 font-display text-[22px] leading-[28px] font-medium">
-            Thanks — we’ll email you when your invite is ready
-          </p>
+          <input
+            ref={inputRef}
+            id={inputId}
+            type="email"
+            name="email"
+            autoComplete="email"
+            inputMode="email"
+            placeholder="you@company.com"
+            value={email}
+            readOnly={isSending}
+            aria-invalid={hasInvalidBorder ? true : undefined}
+            aria-describedby={isError || isFailed ? feedbackId : undefined}
+            onChange={(e) => handleChange(e.target.value)}
+            className={`h-[56px] w-full min-w-0 flex-1 border bg-paper px-4 font-sans text-[16px] text-ink placeholder:text-slate sm:h-[44px] sm:border-0 sm:focus-visible:outline-none ${
+              isBlue ? "focus-on-blue" : ""
+            } ${
+              hasInvalidBorder
+                ? "border-error sm:border-0"
+                : isBlue
+                  ? "border-paper sm:border-0"
+                  : "border-[#A9C4FF] sm:border-0"
+            }`}
+          />
 
-          {heardFromDone ? (
-            <p className="mt-4 font-mono text-[12px] leading-[16px] tracking-[0.02em] text-ink/75">
-              Thanks
-            </p>
-          ) : (
-            <div
-              className={cn(
-                "mt-4 border-t border-ink/15 pt-4",
-                inline && "w-full sm:flex sm:flex-col sm:items-center",
-              )}
-            >
-              <p className="font-mono text-[12px] leading-[18px] tracking-[0.04em] text-ink/75">
-                How did you hear about us?
-              </p>
-              <div className={cn("mt-2.5 flex flex-wrap gap-2", inline && "sm:justify-center")}>
-                {HEARD_FROM_OPTIONS.map((option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    disabled={heardFromSending}
-                    onClick={() => handleHeardFromSelect(option)}
-                    className="cursor-pointer border border-ink/25 bg-cream-2/70 px-2.5 py-1.5 font-mono text-[11px] leading-[15px] tracking-[0.04em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-cream disabled:opacity-60"
-                  >
-                    {option}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          <button
+            type="submit"
+            disabled={isSending}
+            className={`outpost-btn type-action inline-flex h-[56px] w-full shrink-0 cursor-pointer items-stretch border border-blue bg-blue text-paper transition-colors hover:bg-[#1042BA] disabled:cursor-not-allowed disabled:opacity-90 sm:h-[44px] sm:w-auto ${
+              isBlue ? "focus-on-blue" : ""
+            }`}
+          >
+            <span className="flex w-[44px] shrink-0 items-center justify-center border-r border-blue bg-paper text-blue">
+              <OutpostMark size={18} className="outpost-btn-mark" />
+            </span>
+            <span className="grid flex-1 place-items-center px-5 whitespace-nowrap sm:flex-none">
+              {/* Hidden label locks button width so JOINING… never causes layout shift */}
+              <span className="invisible col-start-1 row-start-1" aria-hidden="true">
+                JOIN THE WAITLIST
+              </span>
+              <span className="col-start-1 row-start-1">
+                {isSending ? "JOINING…" : "JOIN THE WAITLIST"}
+              </span>
+            </span>
+          </button>
         </div>
-      ) : (
-        <form noValidate onSubmit={handleSubmit}>
-          <label htmlFor={inputId} className="sr-only">
-            Work email
-          </label>
-          {inline ? (
-            <div className={cn("clip-step p-[2px] transition-colors", ring)}>
-              <div className="clip-step flex flex-col gap-2 bg-cream p-2 sm:flex-row">
-                <input
-                  ref={inputRef}
-                  id={inputId}
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  inputMode="email"
-                  placeholder="you@company.com"
-                  value={email}
-                  readOnly={loading}
-                  aria-invalid={error ? true : undefined}
-                  aria-describedby={errorId}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onBlur={handleBlur}
-                  className="h-14 min-w-0 flex-1 bg-transparent px-5 text-[20px] text-ink outline-hidden placeholder:text-ink/65 sm:h-[72px]"
-                />
-                <PixelButton type="submit" size="lg" loading={loading} className="sm:h-[72px]">
-                  {loading ? "Adding you…" : cta}
-                </PixelButton>
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-col gap-3">
-              <div className={cn("clip-step p-[2px] transition-colors", ring)}>
-                <div className="clip-step bg-cream">
-                  <input
-                    ref={inputRef}
-                    id={inputId}
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    inputMode="email"
-                    placeholder="you@company.com"
-                    value={email}
-                    readOnly={loading}
-                    aria-invalid={error ? true : undefined}
-                    aria-describedby={errorId}
-                    onChange={(e) => setEmail(e.target.value)}
-                    onBlur={handleBlur}
-                    className="h-[60px] w-full bg-transparent px-5 text-[18px] text-ink outline-hidden placeholder:text-ink/65"
-                  />
-                </div>
-              </div>
-              <PixelButton type="submit" size="lg" block loading={loading}>
-                {loading ? "Adding you…" : cta}
-              </PixelButton>
-            </div>
-          )}
-        </form>
-      )}
+      </form>
 
-      <div className={cn("mt-4 min-h-4", inline && "sm:text-center")}>
+      {isError ? (
         <p
-          id={errorId}
-          aria-live="polite"
-          className={cn(
-            "font-mono text-[12px] leading-[16px] tracking-[0.02em] text-orange",
-            !error && "sr-only",
-          )}
+          id={feedbackId}
+          role="alert"
+          className={`mt-2.5 font-sans text-[14px] leading-[20px] ${
+            isBlue
+              ? "inline-block border border-error bg-paper px-3 py-1.5 text-error"
+              : "text-error"
+          }`}
         >
-          {error ? (
-            <>
-              <span aria-hidden="true" className="mr-2 inline-block size-[7px] bg-orange" />
-              {error}
-            </>
-          ) : null}
+          {ERROR_INVALID_EMAIL}
         </p>
-        {!error ? (
-          <div className="space-y-1 font-mono text-[12px] leading-[16px] tracking-[0.02em] text-cream/75">
-            <p>{offerCopy}</p>
-            {note ? <p>{note}</p> : null}
-          </div>
-        ) : null}
-      </div>
+      ) : null}
+
+      {isFailed ? (
+        <div
+          id={feedbackId}
+          role="alert"
+          className={`mt-2.5 border border-error px-4 py-3 font-sans text-[14px] leading-[20px] text-error ${
+            isBlue ? "bg-paper" : "bg-[#FDF6F6]"
+          }`}
+        >
+          {ERROR_FAILED}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -15,19 +15,19 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <div className="flex min-h-screen items-center justify-center bg-paper px-5">
+      <div className="max-w-md border border-rule bg-paper p-8 text-center">
+        <p className="type-display text-ink">404</p>
+        <h1 className="type-card-title mt-3 text-ink">Page not found</h1>
+        <p className="type-small mt-2 text-slate">
+          The page you are looking for does not exist or has moved.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="type-action inline-flex min-h-[44px] items-center justify-center border border-blue bg-blue px-5 text-paper transition-colors hover:bg-[#1042BA]"
           >
-            Go home
+            Back to Outpost
           </Link>
         </div>
       </div>
@@ -43,27 +43,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+    <div className="flex min-h-screen items-center justify-center bg-paper px-5">
+      <div className="max-w-md border border-rule bg-paper p-8 text-center">
+        <h1 className="type-card-title text-ink">This page didn't load</h1>
+        <p className="type-small mt-2 text-slate">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="type-action inline-flex min-h-[44px] cursor-pointer items-center justify-center border border-blue bg-blue px-5 text-paper transition-colors hover:bg-[#1042BA]"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="type-action inline-flex min-h-[44px] items-center justify-center border border-rule bg-paper px-5 text-ink transition-colors hover:bg-mist"
           >
             Go home
           </a>
@@ -75,18 +74,24 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Sitewide defaults. Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Outpost: your GTM function, in one outpost" },
-      { name: "description", content: "Outpost gives Claude the context, memory, and specialist capabilities to help your company understand its market, sharpen its positioning, and build repeatable distribution." },
+      { title: "Outpost — Stop re-explaining your company to Claude." },
+      {
+        name: "description",
+        content:
+          "Outpost gives Claude your company's context, memory and specialist marketing skills, so go-to-market work builds on itself.",
+      },
       { name: "author", content: "Outpost" },
-      { name: "theme-color", content: "#221F23" },
+      { name: "theme-color", content: "#1450DC" },
       { property: "og:site_name", content: "Outpost" },
-      { property: "og:title", content: "Outpost: your GTM function, in one outpost" },
-      { property: "og:description", content: "Outpost gives Claude the context, memory, and specialist capabilities to help your company understand its market, sharpen its positioning, and build repeatable distribution." },
+      { property: "og:title", content: "Outpost — Stop re-explaining your company to Claude." },
+      {
+        property: "og:description",
+        content:
+          "Outpost gives Claude your company's context, memory and specialist marketing skills, so go-to-market work builds on itself.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -123,7 +128,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
   );

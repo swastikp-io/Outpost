@@ -36,3 +36,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://outpost-lemon-nu.vercel.app/sitemap.xml

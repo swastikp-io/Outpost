@@ -1,38 +1,35 @@
 # Outpost
 
-> Outpost: your GTM function, in one outpost.
+> Stop re-explaining your company to Claude.
 
-Outpost gives Claude the context, memory, and specialist capabilities to help your company understand its market, sharpen its positioning, and build repeatable distribution.
+Outpost gives Claude your company's context, memory and specialist marketing skills, so go-to-market work builds on itself. Built for AI startups and B2B SaaS teams. Currently in early development.
 
-## Two Surfaces, One Company Context
+## What Outpost holds
 
-- **Outpost Dashboard:** Where your company knowledge lives — company context (ICP, positioning, brand voice), marketing memory (decisions), LinkedIn library, X library, and workflows.
-- **Claude Desktop (over remote MCP):** Where the marketing work gets done — ask in plain language, call Outpost tools, read your context, write back decisions, and draft in your voice.
+- **Context that stays put:** Product and customers, competitors and positioning, decisions and why. Record it once; Claude can draw on it in the next conversation and the one after.
+- **From strategy to execution:** Research the market, draft in your voice, track the experiment. Specialist workflows start from the same record, so campaigns follow the positioning you agreed.
+- **Two places to work:** Manage the record in the Outpost dashboard. Use it in Claude through MCP.
 
-## Nine Marketing Capabilities
+## What your team can do with it
 
-### Layer A — Understand
-- **Market Intelligence & Customer Psychology:** Markets, pain points, purchase triggers and openings.
-- **Positioning & Differentiation:** A distinct market position and a defensible edge.
-- **AI Product & Technical Literacy:** Enough depth to explain what your product actually does.
+- **Sharpen positioning:** Keep the current statement, the alternatives you weighed and the reason you chose.
+- **Follow competitors:** Put research next to the decisions it should change.
+- **Learn from experiments:** Log what you tried and what happened.
 
-### Layer B — Communicate
-- **Technical Storytelling & Copywriting:** Complex products turned into clear, compelling language.
-- **Go-to-Market Strategy:** Launch plans, channel choices and distribution systems.
-- **Community & Ecosystem:** Communities, partnerships and distribution networks.
+## Three steps
 
-### Layer C — Grow & Measure
-- **Growth Marketing & Experimentation:** Experiments that improve acquisition and conversion.
-- **B2B Sales & Revenue:** Marketing activity connected to pipeline and revenue.
-- **Marketing Analytics & BI:** Adoption, acquisition, retention and business outcomes.
+1. **Add your context:** Describe your product, customers and competitors.
+2. **Connect Claude:** Link Outpost to Claude through MCP.
+3. **Work and keep what you learn:** Approve what is worth remembering. It is there next time.
 
-## How It Works
+## FAQ
 
-1. **Add your company context:** Fill in the one-liner, ICP, positioning and brand voice once.
-2. **Connect Claude Desktop:** Add Outpost as a remote MCP connector. One URL, one sign-in.
-3. **Ask Claude for marketing work:** Use plain language. Claude pulls your context before it answers.
-4. **Memory compounds:** Decisions and approved content are saved back, so the next answer starts ahead.
+- **Is Outpost available now?** Not yet. Join the waitlist and we will email you when access opens.
+- **Do I need to use Claude?** Yes. Outpost is built to work with Claude through MCP.
+- **Who is it for?** Founders and marketing, growth and product leads at AI startups and B2B SaaS companies.
+- **Does Outpost publish for me?** Approved content is stored in your library. It is not published anywhere for you.
 
 ## Early Access
 
-- Join the waitlist at `/#waitlist`.
+- Join the waitlist at `/` (`#waitlist`).
+- LinkedIn: https://www.linkedin.com/company/outpostgtm
